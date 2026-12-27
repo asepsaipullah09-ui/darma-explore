@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Informasi tiket, jam operasional, alamat, dan kontak wisata Waduk Darma.">
+
+    <title>Informasi Kunjungan — DarmaExplore</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/kunjungan.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="container header-inner">
+
+            <a href="../index.html" class="brand">
+                <span class="brand-mark">D</span>
+                <span>Darma<span class="brand-highlight">Explore</span></span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle"
+                aria-label="Buka navigasi"
+                aria-expanded="false"
+                aria-controls="navLinks">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="../index.html">Beranda</a>
+                <a href="profil.html">Profil</a>
+                <a href="fasilitas.html">Fasilitas</a>
+                <a href="wahana.html">Wahana</a>
+                <a href="kunjungan.html" class="active" aria-current="page">Kunjungan</a>
+                <a href="status-wahana.html">Status Wahana</a>
+                <a href="login.html" class="nav-login">Masuk</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- HERO -->
+        <section class="visit-hero">
+            <div class="container">
+
+                <div class="visit-breadcrumb">
+                    <a href="../index.html">Beranda</a>
+                    <span>/</span>
+                    <span>Informasi Kunjungan</span>
+                </div>
+
+                <div class="visit-hero-content">
+
+                    <span class="visit-eyebrow">PLAN YOUR VISIT</span>
+
+                    <h1>
+                        Persiapkan perjalanan
+                        <span>menuju Waduk Darma.</span>
+                    </h1>
+
+                    <p>
+                        Temukan informasi tiket masuk, jam kunjungan,
+                        lokasi, dan kontak pengelola sebelum
+                        merencanakan perjalananmu.
+                    </p>
+
+                    <a href="#informasi-utama" class="btn btn-light">
+                        Lihat Informasi
+                        <span>↓</span>
+                    </a>
+
+                </div>
+
+                <div class="visit-hero-decoration" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- MAIN INFORMATION -->
+        <section class="visit-info-section" id="informasi-utama">
+            <div class="container">
+
+                <div class="visit-section-heading">
+                    <span class="section-label">INFORMASI SEBELUM BERANGKAT</span>
+                    <h2>Hal penting untuk kunjunganmu.</h2>
+                    <p>
+                        Ringkasan informasi yang tersedia dari
+                        pengelola dan publikasi wisata.
+                    </p>
+                </div>
+
+                <div class="visit-info-grid">
+
+                    <!-- TICKET -->
+                    <article class="visit-info-card">
+                        <div class="visit-info-icon">Rp</div>
+                        <span class="visit-info-label">TIKET MASUK</span>
+                        <h3>Harga tiket kawasan</h3>
+
+                        <div class="visit-price-row">
+                            <span>Hari kerja</span>
+                            <strong>Rp17.500</strong>
+                        </div>
+
+                        <div class="visit-price-row">
+                            <span>Akhir pekan</span>
+                            <strong>Rp20.000</strong>
+                        </div>
+
+                        <small>Per orang · Tarif yang dipublikasikan</small>
+                    </article>
+
+
+                    <!-- HOURS -->
+                    <article class="visit-info-card">
+                        <div class="visit-info-icon">◷</div>
+                        <span class="visit-info-label">JAM KUNJUNGAN</span>
+                        <h3>Jam operasional</h3>
+
+                        <div class="visit-hours">
+                            <strong>08.00–18.00</strong>
+                            <span>WIB</span>
+                        </div>
+
+                        <small>
+                            Mengacu pada pemberitaan DetikJabar,
+                            26 Desember 2026.
+                        </small>
+                    </article>
+
+
+                    <!-- LOCATION -->
+                    <article class="visit-info-card">
+                        <div class="visit-info-icon">⌖</div>
+                        <span class="visit-info-label">LOKASI</span>
+                        <h3>Waduk Darma</h3>
+
+                        <p class="location-short">
+                            Desa Jagara, Kecamatan Darma,
+                            Kabupaten Kuningan, Jawa Barat.
+                        </p>
+
+                        <small>Kode pos 45562</small>
+                    </article>
+
+                </div>
+
+
+                <div class="visit-update-note">
+                    <strong>Perhatikan pembaruan jam operasional</strong>
+                    <p>
+                        Laporan Tahunan Jaswita 2024 mencatat
+                        operasional pukul 08.00–17.30 WIB pada
+                        hari kerja dan 08.00–18.00 WIB pada hari
+                        libur. Sementara publikasi DetikJabar
+                        tanggal 26 Desember 2026 menyebut
+                        pukul 08.00–18.00 WIB. Konfirmasikan
+                        jam tutup hari kerja kepada pengelola
+                        sebelum berkunjung.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- LOCATION AND MAP -->
+        <section class="visit-location-section">
+            <div class="container">
+
+                <div class="visit-location-grid">
+
+                    <div class="visit-location-content">
+
+                        <span class="section-label">LOKASI WISATA</span>
+
+                        <h2>Temukan lokasi Waduk Darma.</h2>
+
+                        <p>
+                            Kawasan wisata Waduk Darma berada
+                            di Desa Jagara, Kecamatan Darma,
+                            Kabupaten Kuningan, Jawa Barat.
+                        </p>
+
+                        <div class="location-detail">
+                            <span class="detail-icon">⌖</span>
+                            <div>
+                                <strong>Alamat</strong>
+                                <p>
+                                    Jl. Lkr. Waduk Darma,
+                                    Desa Jagara, Kecamatan Darma,
+                                    Kabupaten Kuningan,
+                                    Jawa Barat 45562.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="location-detail">
+                            <span class="detail-icon">⌁</span>
+                            <div>
+                                <strong>Akses kawasan</strong>
+                                <p>
+                                    Berada di jalur utama
+                                    Kuningan–Ciamis. Periksa
+                                    rute perjalanan sesuai
+                                    titik keberangkatanmu.
+                                </p>
+                            </div>
+                        </div>
+
+                        <a
+                            href="https://www.google.com/maps/search/?api=1&query=Waduk+Darma%2C+Kuningan"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn btn-primary">
+                            Buka Petunjuk Arah
+                            <span>↗</span>
+                        </a>
+
+                    </div>
+
+
+                    <div class="location-map-card">
+
+                        <div class="map-placeholder">
+                            <div class="map-grid-lines"></div>
+
+                            <div class="map-pin">
+                                <span>⌖</span>
+                            </div>
+
+                            <div class="map-label">
+                                <strong>Waduk Darma</strong>
+                                <small>Kuningan, Jawa Barat</small>
+                            </div>
+                        </div>
+
+                        <div class="map-card-footer">
+                            <span>Lokasi destinasi wisata</span>
+
+                            <a
+                                href="https://www.google.com/maps/search/?api=1&query=Waduk+Darma%2C+Kuningan"
+                                target="_blank"
+                                rel="noopener noreferrer">
+                                Lihat peta ↗
+                            </a>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- CONTACT -->
+        <section class="visit-contact-section">
+            <div class="container">
+
+                <div class="visit-contact-heading">
+                    <span class="section-label">HUBUNGI PENGELOLA</span>
+                    <h2>Butuh informasi lebih lanjut?</h2>
+                    <p>
+                        Konfirmasikan tarif, jam kunjungan,
+                        dan ketersediaan layanan langsung
+                        kepada pengelola.
+                    </p>
+                </div>
+
+                <div class="contact-grid">
+
+                    <article class="contact-card">
+                        <span class="contact-icon">☎</span>
+                        <div>
+                            <small>TELEPON / WHATSAPP</small>
+                            <h3>0811-2472-472</h3>
+                            <a href="https://wa.me/628112472472"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                Hubungi melalui WhatsApp ↗
+                            </a>
+                        </div>
+                    </article>
+
+
+                    <article class="contact-card">
+                        <span class="contact-icon">@</span>
+                        <div>
+                            <small>EMAIL</small>
+                            <h3>Waduk Darma</h3>
+                            <a href="mailto:wadukdarma.jaswita@gmail.com">
+                                wadukdarma.jaswita@gmail.com
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+
+                <p class="contact-source">
+                    Kontak dicantumkan pada situs resmi
+                    <a href="https://wadukdarma.jaswitajabar.co.id/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Waduk Darma — Jaswita Jabar
+                    </a>.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- VISIT CHECKLIST -->
+        <section class="visit-checklist-section">
+            <div class="container">
+
+                <div class="visit-section-heading">
+                    <span class="section-label">PERSIAPAN PERJALANAN</span>
+                    <h2>Checklist sebelum berkunjung.</h2>
+                    <p>
+                        Beberapa hal sederhana yang dapat
+                        kamu periksa sebelum berangkat.
+                    </p>
+                </div>
+
+                <div class="preparation-grid">
+
+                    <article class="preparation-card">
+                        <span>01</span>
+                        <h3>Periksa informasi tiket</h3>
+                        <p>
+                            Pastikan tarif masuk dan biaya
+                            aktivitas sesuai informasi terbaru.
+                        </p>
+                    </article>
+
+                    <article class="preparation-card">
+                        <span>02</span>
+                        <h3>Periksa jam kunjungan</h3>
+                        <p>
+                            Konfirmasi jam buka dan jam tutup,
+                            terutama saat hari libur.
+                        </p>
+                    </article>
+
+                    <article class="preparation-card">
+                        <span>03</span>
+                        <h3>Periksa kondisi wahana</h3>
+                        <p>
+                            Pastikan aktivitas yang ingin
+                            dicoba tersedia saat kedatangan.
+                        </p>
+                    </article>
+
+                    <article class="preparation-card">
+                        <span>04</span>
+                        <h3>Siapkan kebutuhan pribadi</h3>
+                        <p>
+                            Bawa perlengkapan yang diperlukan
+                            dan tetap jaga kebersihan kawasan.
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- DISCLAIMER -->
+        <section class="visit-disclaimer-section">
+            <div class="container">
+
+                <div class="visit-disclaimer">
+                    <strong>Catatan DarmaExplore</strong>
+                    <p>
+                        DarmaExplore merupakan prototipe
+                        akademik. Informasi harga, jadwal,
+                        kontak, dan fasilitas dirangkum dari
+                        sumber yang dicantumkan. Informasi ini
+                        bukan konfirmasi reservasi dan dapat
+                        berubah sewaktu-waktu.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+
+            <div>
+                <a href="../index.html" class="brand footer-brand">
+                    <span class="brand-mark">D</span>
+                    <span>Darma<span class="brand-highlight">Explore</span></span>
+                </a>
+
+                <p>
+                    Platform informasi wisata Waduk Darma,
+                    Kuningan, Jawa Barat.
+                </p>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© <span id="currentYear"></span> DarmaExplore.</span>
+                <span>Prototipe Proyek Desain Web</span>
+            </div>
+
+        </div>
+    </footer>
+
+
+    <script src="../js/main.js"></script>
+
+</body>
+</html>
