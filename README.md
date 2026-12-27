@@ -37,6 +37,7 @@ database. Login dan pengelolaan layanan hanya berupa simulasi.
 - [x] Menyiapkan struktur folder Project 1
 - [x] Membangun halaman beranda
 - [x] Membuat halaman informasi wisata
+- [x] Membuat halaman fasilitas
 - [ ] Membuat login simulasi
 - [ ] Membuat dashboard tiga aktor
 - [ ] Mengimplementasikan penyimpanan lokal
