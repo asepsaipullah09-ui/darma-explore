@@ -15,9 +15,10 @@
     <!-- CSS -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/berita.css">
 
 </head>
-<body>
+<body data-news-source="data/berita.json">
 
     <!-- HEADER -->
     <header class="site-header">
@@ -43,6 +44,8 @@
                 <a href="pages/fasilitas.html">Fasilitas</a>
                 <a href="pages/wahana.html">Wahana</a>
                 <a href="pages/kunjungan.html">Kunjungan</a>
+                <a href="pages/berita.html">Berita</a>
+                <a href="pages/faq.html">FAQ</a>
                 <a href="pages/status-wahana.html">Status Wahana</a>
                 <a href="pages/login.html" class="nav-login">Masuk</a>
             </nav>
@@ -203,6 +206,37 @@
         </section>
 
 
+
+        <!-- LATEST NEWS -->
+        <section class="home-news-section">
+            <div class="container">
+
+                <div class="home-news-heading">
+                    <div>
+                        <span class="section-label">INFORMASI TERBARU</span>
+                        <h2>Berita & Pengumuman.</h2>
+                        <p>
+                            Temukan informasi terbaru yang diterbitkan
+                            melalui DarmaExplore.
+                        </p>
+                    </div>
+
+                    <a href="pages/berita.html" class="home-news-link">
+                        Lihat semua berita ↗
+                    </a>
+                </div>
+
+                <div id="homeNewsGrid" class="home-news-grid" aria-live="polite">
+                    <div class="news-empty">
+                        <span>▤</span>
+                        <strong>Memuat informasi...</strong>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
         <!-- VISIT CTA -->
         <section class="visit-section">
             <div class="container">
@@ -267,5 +301,6 @@
     <!-- JAVASCRIPT -->
     <script src="js/main.js"></script>
 
+    <script src="js/berita-public.js"></script>
 </body>
 </html>

@@ -48,3 +48,6 @@ database. Login dan pengelolaan layanan hanya berupa simulasi.
 - [ ] Mengimplementasikan penyimpanan lokal
 - [ ] Melakukan pengujian
 - [ ] Mengembangkan Project 2
+
+- [x] Membuat halaman berita dan pengumuman
+- [x] Membuat halaman FAQ

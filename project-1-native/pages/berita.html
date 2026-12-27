@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Berita, informasi, dan pengumuman wisata Waduk Darma.">
+
+    <title>Berita & Pengumuman — DarmaExplore</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/berita.css">
+</head>
+
+<body data-news-source="../data/berita.json">
+
+    <header class="site-header">
+        <div class="container header-inner">
+
+            <a href="../index.html" class="brand">
+                <span class="brand-mark">D</span>
+                <span>Darma<span class="brand-highlight">Explore</span></span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle"
+                aria-label="Buka navigasi"
+                aria-expanded="false"
+                aria-controls="navLinks">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="../index.html">Beranda</a>
+                <a href="profil.html">Profil</a>
+                <a href="fasilitas.html">Fasilitas</a>
+                <a href="wahana.html">Wahana</a>
+                <a href="kunjungan.html">Kunjungan</a>
+                <a href="berita.html" class="active" aria-current="page">Berita</a>
+                <a href="faq.html">FAQ</a>
+                <a href="status-wahana.html">Status Wahana</a>
+                <a href="login.html" class="nav-login">Masuk</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- HERO -->
+        <section class="news-hero">
+            <div class="container">
+
+                <div class="news-breadcrumb">
+                    <a href="../index.html">Beranda</a>
+                    <span>/</span>
+                    <span>Berita</span>
+                </div>
+
+                <div class="news-hero-content">
+                    <span class="news-eyebrow">INFORMASI & PEMBARUAN</span>
+
+                    <h1>
+                        Cerita dan informasi
+                        <span>Waduk Darma.</span>
+                    </h1>
+
+                    <p>
+                        Temukan informasi, pengumuman, dan
+                        pembaruan seputar kawasan wisata
+                        Waduk Darma.
+                    </p>
+                </div>
+
+                <div class="news-decoration" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- NEWS LIST -->
+        <section class="news-section">
+            <div class="container">
+
+                <div class="news-heading">
+                    <div>
+                        <span class="section-label">KABAR WISATA</span>
+                        <h2>Berita & Pengumuman.</h2>
+                        <p>
+                            Informasi yang diterbitkan melalui
+                            pengelolaan konten DarmaExplore.
+                        </p>
+                    </div>
+
+                    <button type="button" id="newsRefresh" class="news-refresh">
+                        ↻ Muat ulang
+                    </button>
+                </div>
+
+
+                <div id="newsPageGrid" class="news-page-grid" aria-live="polite">
+                    <div class="news-empty">
+                        <span>▤</span>
+                        <strong>Memuat informasi...</strong>
+                    </div>
+                </div>
+
+
+                <div class="news-source-note">
+                    <strong>Catatan informasi</strong>
+                    <p>
+                        Konten pada halaman ini merupakan informasi
+                        yang dimasukkan melalui Dashboard Admin
+                        DarmaExplore. Pastikan setiap berita atau
+                        pengumuman diperiksa sumber dan tanggalnya
+                        sebelum diterbitkan.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- CTA -->
+        <section class="news-cta-section">
+            <div class="container">
+
+                <div class="news-cta">
+                    <div>
+                        <span class="section-label">BUTUH INFORMASI?</span>
+                        <h2>Masih punya pertanyaan tentang wisata?</h2>
+                        <p>
+                            Temukan jawaban untuk beberapa
+                            pertanyaan umum di halaman FAQ.
+                        </p>
+                    </div>
+
+                    <a href="faq.html" class="btn btn-light">
+                        Buka FAQ
+                        <span>↗</span>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+
+            <div>
+                <a href="../index.html" class="brand footer-brand">
+                    <span class="brand-mark">D</span>
+                    <span>Darma<span class="brand-highlight">Explore</span></span>
+                </a>
+
+                <p>
+                    Platform informasi wisata Waduk Darma,
+                    Kuningan, Jawa Barat.
+                </p>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© <span id="currentYear"></span> DarmaExplore.</span>
+                <span>Prototipe Proyek Desain Web</span>
+            </div>
+
+        </div>
+    </footer>
+
+
+    <script src="../js/main.js"></script>
+    <script src="../js/berita-public.js"></script>
+
+</body>
+</html>
