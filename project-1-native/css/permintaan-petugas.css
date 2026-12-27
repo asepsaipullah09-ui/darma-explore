@@ -1,0 +1,331 @@
+/* =====================================
+   STAFF - VISITOR REQUEST MANAGEMENT
+===================================== */
+
+.staff-requests-section {
+    margin-top: 65px;
+}
+
+.staff-request-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 23px;
+}
+
+.staff-request-heading h2 {
+    margin: 9px 0;
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+    font-size: 27px;
+}
+
+.staff-request-heading p {
+    color: var(--color-muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+
+/* REQUEST SUMMARY */
+
+.staff-request-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 13px;
+    margin-bottom: 19px;
+}
+
+.staff-summary-card {
+    padding: 18px 20px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: white;
+}
+
+.staff-summary-card span {
+    display: block;
+    color: var(--color-muted);
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.staff-summary-card strong {
+    display: block;
+    margin-top: 8px;
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+    font-size: 26px;
+}
+
+
+/* WORKSPACE */
+
+.staff-request-workspace {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+    align-items: start;
+}
+
+.staff-request-filter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.staff-request-filter label {
+    color: var(--color-muted);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.staff-request-filter select {
+    min-height: 36px;
+    max-width: 180px;
+    padding: 0 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 7px;
+    color: var(--color-primary);
+    background: white;
+    font-family: var(--font-body);
+    font-size: 10px;
+}
+
+
+/* REQUEST LIST */
+
+.staff-request-list {
+    display: grid;
+    gap: 11px;
+}
+
+.staff-request-item {
+    padding: 16px;
+    border: 1px solid var(--color-border);
+    border-radius: 9px;
+    background: white;
+}
+
+.staff-request-item.selected {
+    border-color: var(--color-primary-light);
+    box-shadow: 0 0 0 2px rgba(40,92,78,.08);
+}
+
+.staff-request-item-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.staff-request-item-id {
+    color: var(--color-accent);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .6px;
+    overflow-wrap: anywhere;
+}
+
+.staff-request-item h3 {
+    margin-top: 6px;
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+    font-size: 12px;
+}
+
+.staff-request-item p {
+    margin-top: 10px;
+    color: var(--color-muted);
+    font-size: 10px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.staff-request-item-date {
+    display: block;
+    margin-top: 10px;
+    color: #8c978e;
+    font-size: 9px;
+}
+
+.staff-request-select {
+    margin-top: 12px;
+    padding: 8px 11px;
+    border: 1px solid var(--color-border);
+    border-radius: 7px;
+    color: var(--color-primary);
+    background: white;
+    font-size: 9px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.staff-request-select:hover {
+    border-color: var(--color-primary);
+}
+
+
+/* REQUEST STATUS */
+
+.request-status-badge {
+    display: inline-block;
+    flex-shrink: 0;
+    padding: 6px 9px;
+    border-radius: 30px;
+    font-size: 8px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.request-status-waiting {
+    color: #876525;
+    background: #f8f0dd;
+}
+
+.request-status-processing {
+    color: #315e9a;
+    background: #e9f0fb;
+}
+
+.request-status-answered {
+    color: #28734c;
+    background: #e4f3e9;
+}
+
+.request-status-done {
+    color: #52675a;
+    background: #e9eee9;
+}
+
+
+/* REQUEST DETAIL */
+
+.staff-request-details {
+    margin-bottom: 22px;
+}
+
+.staff-request-placeholder {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 8px;
+    padding: 30px 15px;
+    border: 1px dashed var(--color-border);
+    border-radius: 9px;
+    text-align: center;
+}
+
+.staff-request-placeholder > span {
+    color: var(--color-accent);
+    font-size: 27px;
+}
+
+.staff-request-placeholder strong {
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+    font-size: 11px;
+}
+
+.staff-request-placeholder p {
+    color: var(--color-muted);
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.staff-request-detail-card {
+    padding: 16px;
+    border-radius: 9px;
+    background: #f7f5ef;
+}
+
+.staff-detail-row {
+    padding: 10px 0;
+    border-bottom: 1px solid #e8e6dc;
+}
+
+.staff-detail-row:last-child {
+    border-bottom: none;
+}
+
+.staff-detail-row small {
+    display: block;
+    margin-bottom: 5px;
+    color: #92754c;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: .8px;
+}
+
+.staff-detail-row strong,
+.staff-detail-row p {
+    display: block;
+    color: var(--color-primary);
+    font-size: 10px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.staff-detail-row p {
+    color: var(--color-muted);
+}
+
+
+/* DISABLED FORM */
+
+.staff-form-group select:disabled,
+.staff-form-group textarea:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+    background: #f1f1ed;
+}
+
+.staff-save-button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.staff-save-button:disabled:hover {
+    background: var(--color-primary);
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+    .staff-request-workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .staff-request-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .staff-request-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .staff-request-heading h2 {
+        font-size: 24px;
+    }
+
+    .staff-summary-card {
+        padding: 15px;
+    }
+
+    .staff-summary-card strong {
+        font-size: 23px;
+    }
+
+    .staff-request-item-top {
+        flex-direction: column;
+    }
+}

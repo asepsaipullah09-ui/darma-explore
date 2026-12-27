@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/dashboard.css">
     <link rel="stylesheet" href="../css/petugas.css">
+    <link rel="stylesheet" href="../css/permintaan-petugas.css">
 </head>
 
 <body class="dashboard-page" data-required-role="petugas">
@@ -219,6 +220,183 @@
         </section>
 
 
+
+        <!-- VISITOR REQUEST MANAGEMENT -->
+        <section class="staff-requests-section" id="staffRequests">
+
+            <div class="staff-request-heading">
+                <div>
+                    <span class="section-label">LAYANAN WISATAWAN</span>
+                    <h2>Permintaan informasi.</h2>
+                    <p>
+                        Periksa pertanyaan wisatawan dan berikan
+                        tindak lanjut melalui panel ini.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    id="staffRequestRefresh"
+                    class="staff-refresh-button">
+                    ↻ Muat ulang
+                </button>
+            </div>
+
+
+            <div class="staff-request-summary">
+
+                <article class="staff-summary-card">
+                    <span>Total permintaan</span>
+                    <strong id="requestTotalCount">0</strong>
+                </article>
+
+                <article class="staff-summary-card">
+                    <span>Menunggu</span>
+                    <strong id="requestWaitingCount">0</strong>
+                </article>
+
+                <article class="staff-summary-card">
+                    <span>Diproses</span>
+                    <strong id="requestProcessingCount">0</strong>
+                </article>
+
+                <article class="staff-summary-card">
+                    <span>Dijawab / Selesai</span>
+                    <strong id="requestCompletedCount">0</strong>
+                </article>
+
+            </div>
+
+
+            <div class="staff-request-workspace">
+
+                <!-- REQUEST LIST -->
+                <section class="staff-panel">
+
+                    <div class="staff-panel-heading">
+                        <span class="section-label">KOTAK PERMINTAAN</span>
+                        <h2>Daftar permintaan.</h2>
+                        <p>
+                            Pilih permintaan untuk melihat
+                            detail dan memberikan tindak lanjut.
+                        </p>
+                    </div>
+
+                    <div class="staff-request-filter">
+                        <label for="staffRequestFilter">Filter status</label>
+
+                        <select id="staffRequestFilter">
+                            <option value="semua">Semua status</option>
+                            <option value="Menunggu">Menunggu</option>
+                            <option value="Diproses">Diproses</option>
+                            <option value="Dijawab">Dijawab</option>
+                            <option value="Selesai">Selesai</option>
+                        </select>
+                    </div>
+
+                    <div
+                        id="staffRequestList"
+                        class="staff-request-list"
+                        aria-live="polite">
+
+                        <p class="staff-empty">Memuat permintaan...</p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- REQUEST DETAIL AND RESPONSE -->
+                <section class="staff-panel">
+
+                    <div class="staff-panel-heading">
+                        <span class="section-label">TINDAK LANJUT</span>
+                        <h2>Detail permintaan.</h2>
+                        <p>
+                            Periksa pertanyaan sebelum mengubah
+                            status dan memberikan jawaban.
+                        </p>
+                    </div>
+
+
+                    <div
+                        id="staffRequestDetails"
+                        class="staff-request-details">
+
+                        <div class="staff-request-placeholder">
+                            <span>▤</span>
+                            <strong>Belum ada permintaan dipilih.</strong>
+                            <p>Pilih salah satu permintaan dari daftar.</p>
+                        </div>
+
+                    </div>
+
+
+                    <form id="staffRequestForm">
+
+                        <div class="staff-form-group">
+                            <label for="staffRequestStatus">
+                                Status permintaan
+                            </label>
+
+                            <select
+                                id="staffRequestStatus"
+                                disabled
+                                required>
+
+                                <option value="Menunggu">Menunggu</option>
+                                <option value="Diproses">Diproses</option>
+                                <option value="Dijawab">Dijawab</option>
+                                <option value="Selesai">Selesai</option>
+
+                            </select>
+                        </div>
+
+
+                        <div class="staff-form-group">
+                            <label for="staffRequestResponse">
+                                Jawaban / catatan petugas
+                            </label>
+
+                            <textarea
+                                id="staffRequestResponse"
+                                rows="5"
+                                maxlength="1000"
+                                placeholder="Tuliskan jawaban kepada wisatawan..."
+                                disabled></textarea>
+
+                            <small>
+                                Jawaban wajib diisi ketika status
+                                diubah menjadi Dijawab atau Selesai.
+                            </small>
+                        </div>
+
+
+                        <p
+                            id="staffRequestMessage"
+                            class="staff-form-message"
+                            role="status"
+                            aria-live="polite">
+                        </p>
+
+
+                        <button
+                            type="submit"
+                            id="staffRequestSave"
+                            class="staff-save-button"
+                            disabled>
+                            Simpan Tindak Lanjut
+                            <span>→</span>
+                        </button>
+
+                    </form>
+
+                </section>
+
+            </div>
+
+        </section>
+
         <!-- GUIDE -->
         <section class="staff-guide">
             <div>
@@ -272,6 +450,7 @@
 
     <script src="../js/auth.js"></script>
     <script src="../js/petugas.js"></script>
+    <script src="../js/permintaan-petugas.js"></script>
 
 </body>
 </html>
