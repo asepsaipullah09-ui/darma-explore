@@ -38,6 +38,7 @@ database. Login dan pengelolaan layanan hanya berupa simulasi.
 - [x] Membangun halaman beranda
 - [x] Membuat halaman informasi wisata
 - [x] Membuat halaman fasilitas
+- [x] Membuat halaman wahana dan informasi harga
 - [ ] Membuat login simulasi
 - [ ] Membuat dashboard tiga aktor
 - [ ] Mengimplementasikan penyimpanan lokal
