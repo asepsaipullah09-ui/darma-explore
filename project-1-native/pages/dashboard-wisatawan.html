@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dashboard wisatawan DarmaExplore untuk mengirim dan memantau permintaan informasi.">
 
     <title>Dashboard Wisatawan — DarmaExplore</title>
 
@@ -12,10 +13,12 @@
 
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/wisatawan.css">
 </head>
 
 <body class="dashboard-page" data-required-role="wisatawan">
 
+    <!-- HEADER -->
     <header>
         <div class="container dashboard-header">
 
@@ -24,9 +27,15 @@
                 <span>Darma<span class="brand-highlight">Explore</span></span>
             </a>
 
-            <button type="button" class="dashboard-logout" data-logout>
-                Keluar ↗
-            </button>
+            <div class="visitor-header-actions">
+                <a href="../index.html" class="visitor-public-link">
+                    Website Publik ↗
+                </a>
+
+                <button type="button" class="dashboard-logout" data-logout>
+                    Keluar
+                </button>
+            </div>
 
         </div>
     </header>
@@ -34,8 +43,9 @@
 
     <main class="container dashboard-content">
 
+        <!-- WELCOME -->
         <section class="dashboard-welcome">
-            <span class="section-label">DASHBOARD WISATAWAN</span>
+            <span class="section-label">VISITOR DASHBOARD</span>
 
             <h1>
                 Selamat datang,
@@ -43,50 +53,306 @@
             </h1>
 
             <p>
-                Temukan informasi wisata dan pantau
-                permintaan informasimu melalui dashboard ini.
+                Kirim permintaan informasi dan pantau
+                perkembangannya melalui dashboard ini.
             </p>
 
-            <span class="dashboard-role" id="welcomeRole">wisatawan</span>
+            <span class="dashboard-role" id="welcomeRole">
+                wisatawan
+            </span>
         </section>
 
 
-        <section class="dashboard-notice">
-            <h2>Dashboard Wisatawan</h2>
+        <!-- SUMMARY -->
+        <section class="visitor-summary">
 
+            <article class="visitor-summary-card">
+                <span class="visitor-summary-label">TOTAL PERMINTAAN</span>
+                <strong id="totalRequests">0</strong>
+                <small>Semua permintaan kamu</small>
+            </article>
+
+            <article class="visitor-summary-card">
+                <span class="visitor-summary-label">MENUNGGU</span>
+                <strong id="waitingRequests">0</strong>
+                <small>Belum ditangani petugas</small>
+            </article>
+
+            <article class="visitor-summary-card">
+                <span class="visitor-summary-label">SUDAH DIJAWAB</span>
+                <strong id="answeredRequests">0</strong>
+                <small>Sudah mendapatkan jawaban</small>
+            </article>
+
+        </section>
+
+
+        <!-- MAIN WORKSPACE -->
+        <section class="visitor-workspace">
+
+            <!-- REQUEST FORM -->
+            <div class="visitor-panel">
+
+                <div class="visitor-panel-heading">
+                    <span class="section-label">LAYANAN INFORMASI</span>
+                    <h2>Buat permintaan baru.</h2>
+                    <p>
+                        Sampaikan pertanyaan yang ingin kamu
+                        ajukan mengenai wisata Waduk Darma.
+                    </p>
+                </div>
+
+
+                <div class="visitor-identity">
+                    <span class="identity-avatar">W</span>
+
+                    <div>
+                        <small>PERMINTAAN DARI</small>
+                        <strong id="visitorIdentity">Pengunjung</strong>
+                    </div>
+                </div>
+
+
+                <form id="requestForm">
+
+                    <div class="visitor-form-group">
+                        <label for="contactInput">
+                            Kontak yang bisa dihubungi
+                        </label>
+
+                        <input
+                            type="text"
+                            id="contactInput"
+                            name="contact"
+                            placeholder="Nomor WhatsApp atau email"
+                            minlength="5"
+                            maxlength="100"
+                            autocomplete="email"
+                            required>
+
+                        <small>
+                            Gunakan kontak yang benar agar petugas
+                            dapat memberikan tindak lanjut.
+                        </small>
+                    </div>
+
+
+                    <div class="visitor-form-group">
+                        <label for="categoryInput">
+                            Kategori permintaan
+                        </label>
+
+                        <select id="categoryInput" name="category" required>
+                            <option value="">Pilih kategori</option>
+                            <option value="Informasi fasilitas">Informasi fasilitas</option>
+                            <option value="Harga tiket dan wahana">Harga tiket dan wahana</option>
+                            <option value="Status wahana">Status wahana</option>
+                            <option value="Lokasi dan akses">Lokasi dan akses</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
+
+
+                    <div class="visitor-form-group">
+                        <label for="messageInput">
+                            Pesan atau pertanyaan
+                        </label>
+
+                        <textarea
+                            id="messageInput"
+                            name="message"
+                            rows="5"
+                            minlength="10"
+                            maxlength="1000"
+                            placeholder="Tuliskan pertanyaan atau informasi yang ingin kamu ketahui..."
+                            required></textarea>
+
+                        <div class="message-counter">
+                            <small>Minimal 10 karakter.</small>
+                            <small id="characterCount">0/1000</small>
+                        </div>
+                    </div>
+
+
+                    <p
+                        id="requestMessage"
+                        class="visitor-form-message"
+                        role="status"
+                        aria-live="polite">
+                    </p>
+
+
+                    <button type="submit" class="visitor-submit-button">
+                        Kirim Permintaan
+                        <span>→</span>
+                    </button>
+
+                </form>
+
+                <p class="visitor-form-disclaimer">
+                    Permintaan ini merupakan simulasi layanan
+                    informasi untuk keperluan proyek akademik.
+                    Pengiriman belum terhubung ke pengelola
+                    Waduk Darma secara langsung.
+                </p>
+
+            </div>
+
+
+            <!-- GUIDANCE -->
+            <aside class="visitor-side-panel">
+
+                <div class="visitor-guide-card">
+                    <span class="section-label">PANDUAN</span>
+                    <h2>Bagaimana cara kerja layanan ini?</h2>
+
+                    <div class="visitor-guide-step">
+                        <span>01</span>
+                        <div>
+                            <strong>Kirim pertanyaan</strong>
+                            <p>Isi kategori, kontak, dan pesan.</p>
+                        </div>
+                    </div>
+
+                    <div class="visitor-guide-step">
+                        <span>02</span>
+                        <div>
+                            <strong>Permintaan diterima sistem</strong>
+                            <p>Nomor permintaan dibuat secara otomatis.</p>
+                        </div>
+                    </div>
+
+                    <div class="visitor-guide-step">
+                        <span>03</span>
+                        <div>
+                            <strong>Petugas menindaklanjuti</strong>
+                            <p>Status dapat berubah melalui dashboard petugas.</p>
+                        </div>
+                    </div>
+
+                    <div class="visitor-guide-step">
+                        <span>04</span>
+                        <div>
+                            <strong>Pantau jawaban</strong>
+                            <p>Lihat perkembangan melalui riwayat permintaan.</p>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="visitor-help-card">
+                    <span class="section-label">BUTUH BANTUAN?</span>
+                    <h3>Informasi kunjungan</h3>
+
+                    <p>
+                        Periksa alamat dan kontak pengelola
+                        pada halaman informasi kunjungan.
+                    </p>
+
+                    <a href="kunjungan.html">
+                        Lihat Informasi Kunjungan ↗
+                    </a>
+                </div>
+
+            </aside>
+
+        </section>
+
+
+        <!-- REQUEST HISTORY -->
+        <section class="visitor-history-section">
+
+            <div class="visitor-history-heading">
+                <div>
+                    <span class="section-label">RIWAYAT LAYANAN</span>
+                    <h2>Permintaan informasi kamu.</h2>
+                    <p>
+                        Pantau status dan jawaban dari
+                        permintaan yang sudah dikirim.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    id="refreshRequests"
+                    class="visitor-refresh-button">
+                    ↻ Muat ulang
+                </button>
+            </div>
+
+
+            <div class="visitor-history-tools">
+
+                <label for="historyFilter">Filter status</label>
+
+                <select id="historyFilter">
+                    <option value="semua">Semua status</option>
+                    <option value="Menunggu">Menunggu</option>
+                    <option value="Diproses">Diproses</option>
+                    <option value="Dijawab">Dijawab</option>
+                    <option value="Selesai">Selesai</option>
+                </select>
+
+            </div>
+
+
+            <div
+                id="requestHistory"
+                class="visitor-history-list"
+                aria-live="polite">
+
+                <div class="visitor-empty-state">
+                    <span>▤</span>
+                    <strong>Belum ada permintaan.</strong>
+                    <p>Permintaan yang kamu kirim akan muncul di sini.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- NOTICE -->
+        <section class="visitor-storage-note">
+            <strong>Catatan penyimpanan</strong>
             <p>
-                Area ini akan digunakan untuk membuat permintaan
-                informasi dan melihat riwayat permintaan.
-                Fitur tersebut sedang dalam tahap pengembangan.
+                Data permintaan disimpan pada localStorage
+                browser yang sedang digunakan. Data tidak
+                tersinkron otomatis ke perangkat lain dan
+                dapat hilang jika penyimpanan browser dihapus.
             </p>
-        </section>
-
-
-        <section class="dashboard-links">
-
-            <a href="wahana.html" class="dashboard-link-card">
-                <span>⌁</span>
-                <strong>Lihat Wahana</strong>
-                <small>Periksa aktivitas dan tarif wisata.</small>
-            </a>
-
-            <a href="status-wahana.html" class="dashboard-link-card">
-                <span>◷</span>
-                <strong>Status Wahana</strong>
-                <small>Lihat informasi status operasional.</small>
-            </a>
-
-            <a href="kunjungan.html" class="dashboard-link-card">
-                <span>⌖</span>
-                <strong>Informasi Kunjungan</strong>
-                <small>Periksa alamat dan kontak pengelola.</small>
-            </a>
-
         </section>
 
     </main>
 
 
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+
+            <div>
+                <a href="../index.html" class="brand footer-brand">
+                    <span class="brand-mark">D</span>
+                    <span>Darma<span class="brand-highlight">Explore</span></span>
+                </a>
+
+                <p>
+                    Platform informasi wisata Waduk Darma,
+                    Kuningan, Jawa Barat.
+                </p>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© <span id="currentYear"></span> DarmaExplore.</span>
+                <span>Prototipe Proyek Desain Web</span>
+            </div>
+
+        </div>
+    </footer>
+
+
     <script src="../js/auth.js"></script>
+    <script src="../js/wisatawan.js"></script>
+
 </body>
 </html>
