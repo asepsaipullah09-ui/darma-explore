@@ -23,3 +23,10 @@ main a[class*="-card"]:hover{transform:translateY(-5px);box-shadow:0 18px 36px #
 .js-reveal{opacity:0;translate:0 18px}.js-reveal{transition:opacity .6s,translate .6s}.js-reveal.in{opacity:1;translate:0}
 @media(max-width:760px){.hm-bar,.hm-info{grid-template-columns:1fr}.hm-hero{min-height:480px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.js-reveal{opacity:1;translate:0}}
+/* Banner foto Waduk Darma di semua halaman (foto CC0: Robi Erwin Setiawan) */
+.news-hero,.faq-hero,.facility-hero,.visit-hero,.profile-hero,.status-hero,.attraction-hero,.dashboard-welcome,.login-page{background:linear-gradient(90deg,#0c3146ee,#14707abb 60%,#14707a44),url("https://pd.w.org/2023/03/828641409976f1497.34377321-1536x864.jpg") center/cover;color:#fff}
+.dashboard-welcome{border-radius:18px;padding:32px}
+:is(.news-hero,.faq-hero,.facility-hero,.visit-hero,.profile-hero,.status-hero,.attraction-hero,.dashboard-welcome) :is(h1,h1 span,h2,p){color:#fff}
+.foto-wahana{grid-column:1/-1;width:100%;margin:0}
+.foto-wahana img{display:block;width:100%;height:220px;object-fit:cover;border-radius:16px 16px 0 0}
+.foto-wahana figcaption{font-size:11px;color:var(--color-muted);padding:4px 12px}

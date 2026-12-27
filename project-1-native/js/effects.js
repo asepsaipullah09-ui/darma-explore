@@ -5,3 +5,19 @@ if("IntersectionObserver" in window){
 }
 const pilih=document.getElementById("cekTarif");
 if(pilih){const tampil=()=>{const o=pilih.selectedOptions[0];document.getElementById("hargaTarif").textContent=o.value;document.getElementById("catatanTarif").textContent=o.dataset.note;};pilih.addEventListener("change",tampil);tampil();}
+
+// Foto wahana dari profil destinasi (wadukdarma.sisparnas.com). Izin pemakaian belum dikonfirmasi.
+const FOTO={"Banana Boat & Rolling Boat":161,"Perahu Wisata":162,"ATV":163};
+function pasangFoto(){
+  document.querySelectorAll(".attraction-card h3").forEach(h=>{
+    const id=FOTO[h.textContent.trim()], card=h.closest(".attraction-card");
+    if(!id||card.querySelector(".foto-wahana"))return;
+    const fig=document.createElement("figure");fig.className="foto-wahana";
+    const img=new Image();img.alt=h.textContent.trim()+" di Waduk Darma";img.loading="lazy";
+    img.onerror=()=>fig.remove();img.src="https://wadukdarma.sisparnas.com/imgatraksi/"+id+".jpg";
+    const cap=document.createElement("figcaption");cap.textContent="Foto: wadukdarma.sisparnas.com";
+    fig.append(img,cap);card.prepend(fig);
+  });
+}
+pasangFoto();
+new MutationObserver(pasangFoto).observe(document.body,{childList:true,subtree:true});
