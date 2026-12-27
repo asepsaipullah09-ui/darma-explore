@@ -516,3 +516,14 @@
         font-size: 22px;
     }
 }
+
+.attraction-empty {
+    grid-column: 1 / -1;
+    padding: 35px 20px;
+    border: 1px dashed var(--color-border);
+    border-radius: 10px;
+    background: white;
+    color: var(--color-muted);
+    font-size: 12px;
+    text-align: center;
+}

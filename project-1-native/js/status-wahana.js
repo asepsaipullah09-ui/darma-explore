@@ -1,10 +1,11 @@
 // =====================================
-// DARMAEXPLORE - STATUS WAHANA
+// DARMAEXPLORE - PUBLIC ATTRACTION STATUS
 // =====================================
 
 const DATA_URL = "../data/status-wahana.json";
 
-const STORAGE_KEY = "darmaExploreWahanaStatus";
+const STATUS_STORAGE_KEY = "darmaExploreWahanaStatus";
+const ADMIN_ATTRACTIONS_KEY = "darmaExploreAttractions";
 
 const VALID_STATUSES = [
     "Beroperasi",
@@ -25,124 +26,57 @@ let wahanaData = [];
 let activeFilter = "semua";
 
 
-// =====================================
 // ESCAPE HTML
-// =====================================
-
 function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, function (character) {
-        const entities = {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;"
-        };
-
-        return entities[character];
-    });
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
 }
 
 
-// =====================================
-// READ LOCAL STORAGE
-// =====================================
-
+// READ STATUS STORAGE
 function getSavedStatuses() {
     try {
-        const savedData = localStorage.getItem(STORAGE_KEY);
+        const saved = localStorage.getItem(STATUS_STORAGE_KEY);
 
-        if (!savedData) {
-            return {};
-        }
+        if (!saved) return {};
 
-        const parsedData = JSON.parse(savedData);
+        const parsed = JSON.parse(saved);
 
         if (
-            typeof parsedData !== "object" ||
-            parsedData === null ||
-            Array.isArray(parsedData)
+            typeof parsed !== "object" ||
+            parsed === null ||
+            Array.isArray(parsed)
         ) {
             return {};
         }
 
-        return parsedData;
+        return parsed;
 
     } catch (error) {
-        console.error("Gagal membaca status dari localStorage:", error);
+        console.error("Gagal membaca status:", error);
         return {};
     }
 }
 
 
-// =====================================
-// LOAD DATA
-// =====================================
+// CATEGORY LABEL
+function getCategoryLabel(category) {
+    const labels = {
+        air: "Wahana Air",
+        darat: "Wahana Darat",
+        keluarga: "Aktivitas Keluarga"
+    };
 
-async function loadWahanaData() {
-    statusGrid.innerHTML =
-        '<p class="loading-message">Memuat data wahana...</p>';
-
-    try {
-        const response = await fetch(DATA_URL);
-
-        if (!response.ok) {
-            throw new Error("Gagal mengambil data JSON.");
-        }
-
-        const data = await response.json();
-
-        if (!Array.isArray(data)) {
-            throw new Error("Format data wahana tidak valid.");
-        }
-
-        const savedStatuses = getSavedStatuses();
-
-        wahanaData = data.map(function (item) {
-            const saved = savedStatuses[item.id];
-
-            if (!saved || typeof saved !== "object") {
-                return item;
-            }
-
-            return {
-                ...item,
-
-                status: VALID_STATUSES.includes(saved.status)
-                    ? saved.status
-                    : item.status,
-
-                note: typeof saved.note === "string"
-                    ? saved.note
-                    : item.note,
-
-                updatedAt: typeof saved.updatedAt === "string"
-                    ? saved.updatedAt
-                    : item.updatedAt
-            };
-        });
-
-        updateSummary();
-        renderWahana();
-
-    } catch (error) {
-        console.error(error);
-
-        statusGrid.innerHTML = `
-            <p class="empty-message">
-                Data wahana belum dapat dimuat.
-                Pastikan website dijalankan melalui
-                Live Server atau server lokal.
-            </p>
-        `;
-    }
+    return labels[category] || "Wahana Wisata";
 }
 
 
-// =====================================
 // STATUS CLASS
-// =====================================
-
 function getStatusClass(status) {
     if (status === "Beroperasi") {
         return "status-beroperasi";
@@ -156,25 +90,81 @@ function getStatusClass(status) {
 }
 
 
-// =====================================
-// CATEGORY LABEL
-// =====================================
+// LOAD DATA
+async function loadWahanaData() {
+    statusGrid.innerHTML =
+        '<p class="loading-message">Memuat data wahana...</p>';
 
-function getCategoryLabel(category) {
-    const labels = {
-        air: "Wahana Air",
-        darat: "Wahana Darat",
-        keluarga: "Aktivitas Keluarga"
-    };
+    try {
+        const response = await fetch(DATA_URL);
 
-    return labels[category] || "Wahana Wisata";
+        if (!response.ok) {
+            throw new Error("Data status wahana gagal dimuat.");
+        }
+
+        const baseData = await response.json();
+
+        if (!Array.isArray(baseData)) {
+            throw new Error("Format data status tidak valid.");
+        }
+
+        const savedStatuses = getSavedStatuses();
+
+        // Katalog dari Admin diprioritaskan jika sudah tersedia.
+        const adminCatalogRaw = localStorage.getItem(ADMIN_ATTRACTIONS_KEY);
+
+        let catalog = baseData;
+
+        if (adminCatalogRaw !== null) {
+            const adminCatalog = JSON.parse(adminCatalogRaw);
+
+            if (!Array.isArray(adminCatalog)) {
+                throw new Error("Katalog Admin tidak valid.");
+            }
+
+            catalog = adminCatalog;
+        }
+
+        // Gabungkan katalog, status awal, dan pembaruan Petugas.
+        wahanaData = catalog.map(item => {
+
+            const base = baseData.find(record => record.id === item.id);
+            const saved = savedStatuses[item.id];
+
+            return {
+                ...item,
+
+                status: saved && VALID_STATUSES.includes(saved.status)
+                    ? saved.status
+                    : (base?.status || "Perlu konfirmasi"),
+
+                note: saved && typeof saved.note === "string"
+                    ? saved.note
+                    : (base?.note || "Belum ada pembaruan status dari petugas."),
+
+                updatedAt: saved && typeof saved.updatedAt === "string"
+                    ? saved.updatedAt
+                    : (base?.updatedAt || "Katalog Admin")
+            };
+        });
+
+        updateSummary();
+        renderWahana();
+
+    } catch (error) {
+        console.error(error);
+
+        statusGrid.innerHTML = `
+            <p class="empty-message">
+                Data wahana belum dapat dimuat.
+                Periksa file JSON dan penyimpanan browser.
+            </p>
+        `;
+    }
 }
 
 
-// =====================================
 // UPDATE SUMMARY
-// =====================================
-
 function updateSummary() {
     totalCount.textContent = wahanaData.length;
 
@@ -192,14 +182,12 @@ function updateSummary() {
 }
 
 
-// =====================================
 // RENDER CARDS
-// =====================================
-
 function renderWahana() {
+
     const keyword = searchInput.value.trim().toLowerCase();
 
-    const filteredData = wahanaData.filter(function (item) {
+    const filteredData = wahanaData.filter(item => {
 
         const matchesCategory =
             activeFilter === "semua" ||
@@ -215,7 +203,9 @@ function renderWahana() {
     if (filteredData.length === 0) {
         statusGrid.innerHTML = `
             <p class="empty-message">
-                Tidak ada wahana yang sesuai dengan pencarian.
+                ${wahanaData.length === 0
+                    ? "Belum ada wahana yang dikelola."
+                    : "Tidak ada wahana yang sesuai dengan pencarian."}
             </p>
         `;
 
@@ -223,63 +213,55 @@ function renderWahana() {
     }
 
 
-    statusGrid.innerHTML = filteredData.map(function (item) {
+    statusGrid.innerHTML = filteredData.map(item => `
+        <article class="status-card">
 
-        return `
-            <article class="status-card">
+            <div class="status-card-top">
 
-                <div class="status-card-top">
-                    <span class="status-category">
-                        ${escapeHTML(getCategoryLabel(item.category))}
-                    </span>
-
-                    <span class="status-badge ${getStatusClass(item.status)}">
-                        ${escapeHTML(item.status)}
-                    </span>
-                </div>
-
-                <h3>${escapeHTML(item.name)}</h3>
-
-                <p class="status-description">
-                    ${escapeHTML(item.description)}
-                </p>
-
-                <div class="status-card-note">
-                    <small>CATATAN OPERASIONAL</small>
-                    <p>${escapeHTML(item.note)}</p>
-                </div>
-
-                <span class="status-updated">
-                    Informasi: ${escapeHTML(item.updatedAt)}
+                <span class="status-category">
+                    ${escapeHTML(getCategoryLabel(item.category))}
                 </span>
 
-            </article>
-        `;
+                <span class="status-badge ${getStatusClass(item.status)}">
+                    ${escapeHTML(item.status)}
+                </span>
 
-    }).join("");
+            </div>
+
+            <h3>${escapeHTML(item.name)}</h3>
+
+            <p class="status-description">
+                ${escapeHTML(item.description)}
+            </p>
+
+            <div class="status-card-note">
+                <small>CATATAN OPERASIONAL</small>
+                <p>${escapeHTML(item.note)}</p>
+            </div>
+
+            <span class="status-updated">
+                Informasi: ${escapeHTML(item.updatedAt)}
+            </span>
+
+        </article>
+    `).join("");
 }
 
 
-// =====================================
 // SEARCH
-// =====================================
-
 searchInput.addEventListener("input", renderWahana);
 
 
-// =====================================
 // CATEGORY FILTER
-// =====================================
-
 const filterButtons = document.querySelectorAll(".filter-button");
 
-filterButtons.forEach(function (button) {
+filterButtons.forEach(button => {
 
     button.addEventListener("click", function () {
 
         activeFilter = button.dataset.filter;
 
-        filterButtons.forEach(function (item) {
+        filterButtons.forEach(item => {
             const isActive = item === button;
 
             item.classList.toggle("active", isActive);
@@ -293,28 +275,22 @@ filterButtons.forEach(function (button) {
 });
 
 
-// =====================================
-// REFRESH BUTTON
-// =====================================
-
-refreshButton.addEventListener("click", function () {
-    loadWahanaData();
-});
+// REFRESH
+refreshButton.addEventListener("click", loadWahanaData);
 
 
-// =====================================
-// CROSS-TAB STORAGE UPDATE
-// =====================================
+// UPDATE FROM OTHER TABS
+window.addEventListener("storage", event => {
 
-window.addEventListener("storage", function (event) {
-    if (event.key === STORAGE_KEY) {
+    if (
+        event.key === STATUS_STORAGE_KEY ||
+        event.key === ADMIN_ATTRACTIONS_KEY
+    ) {
         loadWahanaData();
     }
+
 });
 
 
-// =====================================
 // INITIALIZE
-// =====================================
-
 loadWahanaData();

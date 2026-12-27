@@ -5,6 +5,7 @@
 const STAFF_DATA_URL = "../data/status-wahana.json";
 
 const STAFF_STORAGE_KEY = "darmaExploreWahanaStatus";
+const ADMIN_ATTRACTIONS_KEY = "darmaExploreAttractions";
 
 const STAFF_VALID_STATUSES = [
     "Beroperasi",
@@ -29,36 +30,24 @@ let activities = [];
 let savedStatuses = {};
 
 
-// =====================================
-// HTML ESCAPE
-// =====================================
-
+// ESCAPE HTML
 function staffEscapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, function (character) {
-        const entities = {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;"
-        };
-
-        return entities[character];
-    });
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
 }
 
 
-// =====================================
-// READ STORAGE
-// =====================================
-
+// READ STATUS STORAGE
 function readStaffStorage() {
     try {
         const saved = localStorage.getItem(STAFF_STORAGE_KEY);
 
-        if (!saved) {
-            return {};
-        }
+        if (!saved) return {};
 
         const parsed = JSON.parse(saved);
 
@@ -73,50 +62,15 @@ function readStaffStorage() {
         return parsed;
 
     } catch (error) {
-        console.error("Gagal membaca penyimpanan status:", error);
+        console.error("Gagal membaca status:", error);
         return {};
     }
 }
 
 
-// =====================================
-// MERGE JSON AND LOCAL STORAGE
-// =====================================
-
-function mergeActivityData(jsonData) {
-    savedStatuses = readStaffStorage();
-
-    activities = jsonData.map(function (item) {
-        const saved = savedStatuses[item.id];
-
-        if (!saved || typeof saved !== "object") {
-            return { ...item };
-        }
-
-        return {
-            ...item,
-
-            status: STAFF_VALID_STATUSES.includes(saved.status)
-                ? saved.status
-                : item.status,
-
-            note: typeof saved.note === "string"
-                ? saved.note
-                : item.note,
-
-            updatedAt: typeof saved.updatedAt === "string"
-                ? saved.updatedAt
-                : item.updatedAt
-        };
-    });
-}
-
-
-// =====================================
-// LOAD JSON DATA
-// =====================================
-
+// LOAD DATA
 async function loadStaffData() {
+
     activityList.innerHTML =
         '<p class="staff-empty">Memuat daftar wahana...</p>';
 
@@ -124,16 +78,54 @@ async function loadStaffData() {
         const response = await fetch(STAFF_DATA_URL);
 
         if (!response.ok) {
-            throw new Error("File JSON tidak dapat dibaca.");
+            throw new Error("Data wahana gagal dimuat.");
         }
 
-        const jsonData = await response.json();
+        const baseData = await response.json();
 
-        if (!Array.isArray(jsonData)) {
-            throw new Error("Format data wahana tidak valid.");
+        if (!Array.isArray(baseData)) {
+            throw new Error("Format data dasar tidak valid.");
         }
 
-        mergeActivityData(jsonData);
+        savedStatuses = readStaffStorage();
+
+        // Katalog Admin menjadi sumber daftar wahana.
+        const adminCatalogRaw = localStorage.getItem(ADMIN_ATTRACTIONS_KEY);
+
+        let catalog = baseData;
+
+        if (adminCatalogRaw !== null) {
+            const adminCatalog = JSON.parse(adminCatalogRaw);
+
+            if (!Array.isArray(adminCatalog)) {
+                throw new Error("Katalog Admin tidak valid.");
+            }
+
+            catalog = adminCatalog;
+        }
+
+        // Pertahankan status Petugas berdasarkan ID wahana.
+        activities = catalog.map(item => {
+
+            const base = baseData.find(record => record.id === item.id);
+            const saved = savedStatuses[item.id];
+
+            return {
+                ...item,
+
+                status: saved && STAFF_VALID_STATUSES.includes(saved.status)
+                    ? saved.status
+                    : (base?.status || "Perlu konfirmasi"),
+
+                note: saved && typeof saved.note === "string"
+                    ? saved.note
+                    : (base?.note || "Belum ada pembaruan dari petugas."),
+
+                updatedAt: saved && typeof saved.updatedAt === "string"
+                    ? saved.updatedAt
+                    : (base?.updatedAt || "Katalog Admin")
+            };
+        });
 
         renderActivityOptions();
         renderStaffSummary();
@@ -153,44 +145,46 @@ async function loadStaffData() {
 }
 
 
-// =====================================
 // RENDER SELECT OPTIONS
-// =====================================
-
 function renderActivityOptions() {
-    activitySelect.innerHTML = activities.map(function (item) {
 
-        return `
-            <option value="${staffEscapeHTML(item.id)}">
-                ${staffEscapeHTML(item.name)}
-            </option>
-        `;
+    if (activities.length === 0) {
+        activitySelect.innerHTML =
+            '<option value="">Belum ada wahana</option>';
 
-    }).join("");
+        activitySelect.disabled = true;
+        statusSelect.disabled = true;
+        noteInput.disabled = true;
+
+        const submitButton = updateForm.querySelector(
+            'button[type="submit"]'
+        );
+
+        submitButton.disabled = true;
+
+        return;
+    }
+
+    activitySelect.disabled = false;
+
+    statusSelect.disabled = false;
+    noteInput.disabled = false;
+
+    const submitButton = updateForm.querySelector(
+        'button[type="submit"]'
+    );
+
+    submitButton.disabled = false;
+
+    activitySelect.innerHTML = activities.map(item => `
+        <option value="${staffEscapeHTML(item.id)}">
+            ${staffEscapeHTML(item.name)}
+        </option>
+    `).join("");
 }
 
 
-// =====================================
-// STATUS CLASS
-// =====================================
-
-function getStaffStatusClass(status) {
-    if (status === "Beroperasi") {
-        return "staff-pill-open";
-    }
-
-    if (status === "Tidak beroperasi") {
-        return "staff-pill-closed";
-    }
-
-    return "staff-pill-unknown";
-}
-
-
-// =====================================
 // CATEGORY LABEL
-// =====================================
-
 function getStaffCategoryLabel(category) {
     const categories = {
         air: "Wahana air",
@@ -202,11 +196,18 @@ function getStaffCategoryLabel(category) {
 }
 
 
-// =====================================
-// UPDATE SUMMARY
-// =====================================
+// STATUS CLASS
+function getStaffStatusClass(status) {
+    if (status === "Beroperasi") return "staff-pill-open";
+    if (status === "Tidak beroperasi") return "staff-pill-closed";
 
+    return "staff-pill-unknown";
+}
+
+
+// SUMMARY
 function renderStaffSummary() {
+
     totalCount.textContent = activities.length;
 
     operatingCount.textContent = activities.filter(
@@ -220,117 +221,90 @@ function renderStaffSummary() {
     unknownCount.textContent = activities.filter(
         item => item.status === "Perlu konfirmasi"
     ).length;
+
 }
 
 
-// =====================================
 // RENDER ACTIVITY LIST
-// =====================================
-
 function renderActivityList() {
 
     if (activities.length === 0) {
         activityList.innerHTML = `
             <p class="staff-empty">
-                Belum ada data wahana.
+                Belum ada data wahana. Admin perlu menambahkan wahana terlebih dahulu.
             </p>
         `;
 
         return;
     }
 
+    activityList.innerHTML = activities.map(item => `
+        <article class="staff-activity-card">
 
-    activityList.innerHTML = activities.map(function (item) {
+            <div class="staff-activity-top">
 
-        const editedTime = item.updatedAt || "Data awal prototipe";
+                <div>
+                    <h3>${staffEscapeHTML(item.name)}</h3>
 
-        return `
-            <article class="staff-activity-card">
-
-                <div class="staff-activity-top">
-
-                    <div>
-                        <h3>${staffEscapeHTML(item.name)}</h3>
-
-                        <span class="staff-activity-category">
-                            ${staffEscapeHTML(getStaffCategoryLabel(item.category))}
-                        </span>
-                    </div>
-
-                    <span class="staff-status-pill ${getStaffStatusClass(item.status)}">
-                        ${staffEscapeHTML(item.status)}
+                    <span class="staff-activity-category">
+                        ${staffEscapeHTML(getStaffCategoryLabel(item.category))}
                     </span>
-
                 </div>
 
-                <p class="staff-activity-note">
-                    ${staffEscapeHTML(item.note)}
-                </p>
-
-                <span class="staff-activity-meta">
-                    Pembaruan: ${staffEscapeHTML(editedTime)}
+                <span class="staff-status-pill ${getStaffStatusClass(item.status)}">
+                    ${staffEscapeHTML(item.status)}
                 </span>
 
-                <button
-                    type="button"
-                    class="staff-edit-button"
-                    data-edit-id="${staffEscapeHTML(item.id)}">
-                    Edit Status
-                </button>
+            </div>
 
-            </article>
-        `;
+            <p class="staff-activity-note">
+                ${staffEscapeHTML(item.note)}
+            </p>
 
-    }).join("");
+            <span class="staff-activity-meta">
+                Pembaruan: ${staffEscapeHTML(item.updatedAt)}
+            </span>
 
+            <button
+                type="button"
+                class="staff-edit-button"
+                data-edit-id="${staffEscapeHTML(item.id)}">
+                Edit Status
+            </button>
+
+        </article>
+    `).join("");
 }
 
 
-// =====================================
-// SYNC SELECTED ACTIVITY TO FORM
-// =====================================
-
+// SYNC SELECTED ACTIVITY
 function syncSelectedActivity() {
-    const selectedId = activitySelect.value;
 
     const selectedActivity = activities.find(
-        item => item.id === selectedId
+        item => item.id === activitySelect.value
     );
 
-    if (!selectedActivity) {
-        return;
-    }
+    if (!selectedActivity) return;
 
     statusSelect.value = selectedActivity.status;
     noteInput.value = selectedActivity.note || "";
 }
 
 
-// =====================================
-// MESSAGE
-// =====================================
-
-function showStaffMessage(message, type) {
-    formMessage.textContent = message;
-    formMessage.className = `staff-form-message ${type}`;
-}
-
-
-// =====================================
 // EDIT BUTTON
-// =====================================
-
-activityList.addEventListener("click", function (event) {
+activityList.addEventListener("click", event => {
 
     const editButton = event.target.closest("[data-edit-id]");
 
-    if (!editButton) {
-        return;
-    }
+    if (!editButton) return;
 
-    const activityId = editButton.dataset.editId;
+    const activity = activities.find(
+        item => item.id === editButton.dataset.editId
+    );
 
-    activitySelect.value = activityId;
+    if (!activity) return;
+
+    activitySelect.value = activity.id;
 
     syncSelectedActivity();
 
@@ -347,22 +321,22 @@ activityList.addEventListener("click", function (event) {
 });
 
 
-// =====================================
 // SELECT CHANGE
-// =====================================
-
-activitySelect.addEventListener("change", function () {
+activitySelect.addEventListener("change", () => {
     syncSelectedActivity();
-    formMessage.textContent = "";
-    formMessage.className = "staff-form-message";
+    showStaffMessage("", "");
 });
 
 
-// =====================================
-// FORM SUBMISSION
-// =====================================
+// FORM MESSAGE
+function showStaffMessage(message, type) {
+    formMessage.textContent = message;
+    formMessage.className = `staff-form-message ${type}`;
+}
 
-updateForm.addEventListener("submit", function (event) {
+
+// SAVE UPDATE
+updateForm.addEventListener("submit", event => {
 
     event.preventDefault();
 
@@ -374,26 +348,15 @@ updateForm.addEventListener("submit", function (event) {
         item => item.id === activityId
     );
 
-
     if (!selectedActivity) {
-        showStaffMessage(
-            "Silakan pilih wahana yang valid.",
-            "error"
-        );
-
+        showStaffMessage("Pilih wahana yang valid.", "error");
         return;
     }
-
 
     if (!STAFF_VALID_STATUSES.includes(newStatus)) {
-        showStaffMessage(
-            "Status yang dipilih tidak valid.",
-            "error"
-        );
-
+        showStaffMessage("Status tidak valid.", "error");
         return;
     }
-
 
     if (newNote.length < 5) {
         showStaffMessage(
@@ -404,38 +367,30 @@ updateForm.addEventListener("submit", function (event) {
         return;
     }
 
+    // Baca ulang penyimpanan sebelum menambahkan pembaruan.
+    savedStatuses = readStaffStorage();
 
     const updatedAt = new Date().toLocaleString("id-ID", {
         dateStyle: "medium",
         timeStyle: "short"
     });
 
-
-    const updatedRecord = {
+    savedStatuses[activityId] = {
         status: newStatus,
         note: newNote,
         updatedAt: updatedAt
     };
 
-
     try {
-
-        // Ambil ulang data untuk menghindari menimpa
-        // pembaruan lain yang sudah tersimpan.
-        savedStatuses = readStaffStorage();
-
-        savedStatuses[activityId] = updatedRecord;
 
         localStorage.setItem(
             STAFF_STORAGE_KEY,
             JSON.stringify(savedStatuses)
         );
 
-
         selectedActivity.status = newStatus;
         selectedActivity.note = newNote;
         selectedActivity.updatedAt = updatedAt;
-
 
         renderStaffSummary();
         renderActivityList();
@@ -459,35 +414,22 @@ updateForm.addEventListener("submit", function (event) {
 });
 
 
-// =====================================
 // REFRESH
-// =====================================
-
-refreshButton.addEventListener("click", function () {
-    loadStaffData();
-
-    showStaffMessage(
-        "Data telah dimuat ulang dari penyimpanan.",
-        "success"
-    );
-});
+refreshButton.addEventListener("click", loadStaffData);
 
 
-// =====================================
-// OTHER TAB UPDATES
-// =====================================
+// OTHER TABS
+window.addEventListener("storage", event => {
 
-window.addEventListener("storage", function (event) {
-
-    if (event.key === STAFF_STORAGE_KEY) {
+    if (
+        event.key === STAFF_STORAGE_KEY ||
+        event.key === ADMIN_ATTRACTIONS_KEY
+    ) {
         loadStaffData();
     }
 
 });
 
 
-// =====================================
 // INITIALIZE
-// =====================================
-
 loadStaffData();
