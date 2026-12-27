@@ -44,6 +44,7 @@ database. Login dan pengelolaan layanan hanya berupa simulasi.
 - [x] Membuat login simulasi
 - [x] Membuat dashboard wisatawan
 - [ ] Membuat dashboard tiga aktor
+- [x] Membuat dashboard admin
 - [ ] Mengimplementasikan penyimpanan lokal
 - [ ] Melakukan pengujian
 - [ ] Mengembangkan Project 2

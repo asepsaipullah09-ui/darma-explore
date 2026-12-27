@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dashboard admin DarmaExplore untuk mengelola data wisata dan permintaan pengunjung.">
 
     <title>Dashboard Admin — DarmaExplore</title>
 
@@ -12,6 +13,7 @@
 
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/admin.css">
 </head>
 
 <body class="dashboard-page" data-required-role="admin">
@@ -24,9 +26,15 @@
                 <span>Darma<span class="brand-highlight">Explore</span></span>
             </a>
 
-            <button type="button" class="dashboard-logout" data-logout>
-                Keluar ↗
-            </button>
+            <div class="admin-header-actions">
+                <a href="../index.html" class="admin-public-link">
+                    Website Publik ↗
+                </a>
+
+                <button type="button" class="dashboard-logout" data-logout>
+                    Keluar
+                </button>
+            </div>
 
         </div>
     </header>
@@ -34,8 +42,9 @@
 
     <main class="container dashboard-content">
 
+        <!-- WELCOME -->
         <section class="dashboard-welcome">
-            <span class="section-label">DASHBOARD ADMIN</span>
+            <span class="section-label">ADMINISTRATION PANEL</span>
 
             <h1>
                 Selamat datang,
@@ -43,51 +52,330 @@
             </h1>
 
             <p>
-                Kelola informasi wisata, fasilitas,
-                wahana, harga, berita, dan data pengguna.
+                Kelola informasi dan konten wisata
+                yang tersedia di DarmaExplore.
             </p>
 
             <span class="dashboard-role" id="welcomeRole">admin</span>
         </section>
 
 
-        <section class="dashboard-notice">
-            <h2>Dashboard Admin</h2>
+        <!-- SUMMARY -->
+        <section class="admin-summary">
 
-            <p>
-                Area ini akan digunakan untuk mengelola
-                seluruh data website DarmaExplore, termasuk
-                fasilitas, wahana, harga, berita, dan
-                permintaan informasi. Fitur sedang dikembangkan.
-            </p>
+            <article class="admin-summary-card">
+                <span>DATA FASILITAS</span>
+                <strong id="adminFacilityCount">0</strong>
+                <small>Item fasilitas</small>
+            </article>
+
+            <article class="admin-summary-card">
+                <span>DATA WAHANA</span>
+                <strong id="adminAttractionCount">0</strong>
+                <small>Item wahana</small>
+            </article>
+
+            <article class="admin-summary-card">
+                <span>PENGUMUMAN</span>
+                <strong id="adminNewsCount">0</strong>
+                <small>Konten tersimpan</small>
+            </article>
+
+            <article class="admin-summary-card">
+                <span>PERMINTAAN</span>
+                <strong id="adminRequestCount">0</strong>
+                <small>Permintaan wisatawan</small>
+            </article>
+
         </section>
 
 
-        <section class="dashboard-links">
+        <!-- NOTICE -->
+        <section class="admin-notice">
+            <span>i</span>
+            <div>
+                <strong>Panel pengelolaan prototipe</strong>
+                <p>
+                    Data yang dikelola akan tersimpan di browser
+                    ini. Fitur tidak terhubung dengan server
+                    atau sistem resmi pengelola Waduk Darma.
+                </p>
+            </div>
+        </section>
 
-            <a href="fasilitas.html" class="dashboard-link-card">
-                <span>⌂</span>
-                <strong>Kelola Fasilitas</strong>
-                <small>Pengelolaan data fasilitas wisata.</small>
-            </a>
 
-            <a href="wahana.html" class="dashboard-link-card">
-                <span>⌁</span>
-                <strong>Kelola Wahana</strong>
-                <small>Pengelolaan informasi aktivitas dan tarif.</small>
-            </a>
+        <!-- CONTENT MANAGEMENT -->
+        <section class="admin-management-section">
 
-            <a href="status-wahana.html" class="dashboard-link-card">
-                <span>◷</span>
-                <strong>Status Wahana</strong>
-                <small>Periksa data status operasional.</small>
-            </a>
+            <div class="admin-section-heading">
+                <div>
+                    <span class="section-label">CONTENT MANAGEMENT</span>
+                    <h2>Pengelolaan data website.</h2>
+                    <p>
+                        Pilih jenis data yang ingin kamu kelola.
+                    </p>
+                </div>
 
+                <button
+                    type="button"
+                    id="adminRefresh"
+                    class="admin-refresh-button">
+                    ↻ Muat ulang
+                </button>
+            </div>
+
+
+            <!-- TABS -->
+            <div class="admin-tabs" role="group" aria-label="Jenis data">
+
+                <button
+                    type="button"
+                    class="admin-tab active"
+                    data-dataset="fasilitas"
+                    aria-pressed="true">
+                    Fasilitas
+                </button>
+
+                <button
+                    type="button"
+                    class="admin-tab"
+                    data-dataset="wahana"
+                    aria-pressed="false">
+                    Wahana & Harga
+                </button>
+
+                <button
+                    type="button"
+                    class="admin-tab"
+                    data-dataset="berita"
+                    aria-pressed="false">
+                    Berita & Pengumuman
+                </button>
+
+            </div>
+
+
+            <!-- MANAGEMENT WORKSPACE -->
+            <div class="admin-workspace">
+
+                <!-- FORM -->
+                <section class="admin-panel">
+
+                    <div class="admin-panel-heading">
+                        <span class="section-label" id="adminFormEyebrow">
+                            DATA FASILITAS
+                        </span>
+
+                        <h3 id="adminFormTitle">Tambah fasilitas.</h3>
+
+                        <p id="adminFormDescription">
+                            Masukkan informasi fasilitas yang akan dikelola.
+                        </p>
+                    </div>
+
+
+                    <form id="adminRecordForm">
+
+                        <div class="admin-form-group">
+                            <label for="adminName">Nama data</label>
+
+                            <input
+                                type="text"
+                                id="adminName"
+                                maxlength="100"
+                                placeholder="Masukkan nama"
+                                required>
+                        </div>
+
+
+                        <div class="admin-form-group">
+                            <label for="adminCategory">Kategori</label>
+
+                            <select id="adminCategory" required>
+                            </select>
+                        </div>
+
+
+                        <div class="admin-form-group">
+                            <label for="adminDescription">
+                                Deskripsi / isi pengumuman
+                            </label>
+
+                            <textarea
+                                id="adminDescription"
+                                rows="4"
+                                minlength="5"
+                                maxlength="1000"
+                                placeholder="Tuliskan deskripsi..."
+                                required></textarea>
+                        </div>
+
+
+                        <div id="adminPriceFields" hidden>
+
+                            <div class="admin-form-group">
+                                <label for="adminPrice">Informasi harga</label>
+
+                                <input
+                                    type="text"
+                                    id="adminPrice"
+                                    maxlength="60"
+                                    placeholder="Contoh: Rp35.000">
+                            </div>
+
+                            <div class="admin-form-group">
+                                <label for="adminPriceNote">
+                                    Satuan / ketentuan harga
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="adminPriceNote"
+                                    maxlength="120"
+                                    placeholder="Contoh: 30 menit">
+                            </div>
+
+                        </div>
+
+
+                        <p
+                            id="adminFormMessage"
+                            class="admin-form-message"
+                            role="status"
+                            aria-live="polite">
+                        </p>
+
+
+                        <div class="admin-form-actions">
+
+                            <button type="submit" class="admin-save-button">
+                                Simpan Data
+                                <span>→</span>
+                            </button>
+
+                            <button
+                                type="button"
+                                id="adminCancelEdit"
+                                class="admin-cancel-button"
+                                hidden>
+                                Batal Edit
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+
+                <!-- RECORD LIST -->
+                <section class="admin-panel">
+
+                    <div class="admin-panel-heading">
+                        <span class="section-label">DATA TERSIMPAN</span>
+                        <h3 id="adminListTitle">Daftar fasilitas.</h3>
+                        <p id="adminListDescription">
+                            Data awal dan perubahan yang tersimpan.
+                        </p>
+                    </div>
+
+
+                    <div
+                        id="adminRecordList"
+                        class="admin-record-list"
+                        aria-live="polite">
+
+                        <p class="admin-empty">
+                            Memuat data...
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+
+        <!-- REQUEST OVERVIEW -->
+        <section class="admin-requests-section">
+
+            <div class="admin-section-heading">
+                <div>
+                    <span class="section-label">VISITOR SERVICE</span>
+                    <h2>Permintaan wisatawan.</h2>
+                    <p>
+                        Lihat daftar permintaan informasi
+                        yang masuk ke sistem.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="admin-request-container">
+
+                <div
+                    id="adminRequestList"
+                    class="admin-request-list"
+                    aria-live="polite">
+
+                    <p class="admin-empty">
+                        Memuat permintaan...
+                    </p>
+
+                </div>
+
+            </div>
+
+            <p class="admin-request-note">
+                Tindak lanjut dan perubahan status permintaan
+                dilakukan melalui Dashboard Petugas.
+            </p>
+
+        </section>
+
+
+        <!-- STORAGE NOTE -->
+        <section class="admin-storage-note">
+            <strong>Informasi penyimpanan</strong>
+            <p>
+                Data awal dibaca dari file JSON. Ketika admin
+                melakukan perubahan, data disimpan ke localStorage
+                browser. Perubahan ini hanya tersedia pada browser
+                dan perangkat yang sama.
+            </p>
         </section>
 
     </main>
 
 
+    <footer class="site-footer">
+        <div class="container footer-content">
+
+            <div>
+                <a href="../index.html" class="brand footer-brand">
+                    <span class="brand-mark">D</span>
+                    <span>Darma<span class="brand-highlight">Explore</span></span>
+                </a>
+
+                <p>
+                    Platform informasi wisata Waduk Darma,
+                    Kuningan, Jawa Barat.
+                </p>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© <span id="currentYear"></span> DarmaExplore.</span>
+                <span>Prototipe Proyek Desain Web</span>
+            </div>
+
+        </div>
+    </footer>
+
+
     <script src="../js/auth.js"></script>
+    <script src="../js/admin.js"></script>
+
 </body>
 </html>

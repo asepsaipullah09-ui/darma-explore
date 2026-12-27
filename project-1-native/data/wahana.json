@@ -1,0 +1,42 @@
+[
+    {
+        "id": "banana-boat",
+        "name": "Banana Boat & Rolling Boat",
+        "category": "air",
+        "description": "Aktivitas permainan air di kawasan Waduk Darma.",
+        "priceLabel": "Rp35.000",
+        "priceNote": "Ketentuan satuan perlu dikonfirmasi."
+    },
+    {
+        "id": "atv",
+        "name": "ATV",
+        "category": "darat",
+        "description": "Aktivitas berkendara menggunakan kendaraan ATV.",
+        "priceLabel": "Rp55.000",
+        "priceNote": "30 menit."
+    },
+    {
+        "id": "perahu-wisata",
+        "name": "Perahu Wisata",
+        "category": "air",
+        "description": "Aktivitas menikmati pemandangan waduk menggunakan perahu.",
+        "priceLabel": "Rp25.000",
+        "priceNote": "Ketentuan satuan perlu dikonfirmasi."
+    },
+    {
+        "id": "sepeda-listrik",
+        "name": "Sepeda Listrik",
+        "category": "darat",
+        "description": "Aktivitas berkeliling kawasan wisata menggunakan sepeda listrik.",
+        "priceLabel": "Rp25.000",
+        "priceNote": "20 menit."
+    },
+    {
+        "id": "permainan-anak",
+        "name": "Wahana Permainan Anak",
+        "category": "keluarga",
+        "description": "Pilihan aktivitas permainan untuk anak-anak.",
+        "priceLabel": "Perlu konfirmasi",
+        "priceNote": "Tarif belum tersedia pada data awal."
+    }
+]

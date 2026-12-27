@@ -1,0 +1,32 @@
+[
+    {
+        "id": "gazebo",
+        "name": "Gazebo",
+        "category": "Area istirahat",
+        "description": "Area untuk duduk santai dan menikmati pemandangan Waduk Darma."
+    },
+    {
+        "id": "kantin",
+        "name": "Kantin",
+        "category": "Kuliner",
+        "description": "Fasilitas untuk kebutuhan makanan dan minuman pengunjung."
+    },
+    {
+        "id": "masjid",
+        "name": "Masjid / Mushola",
+        "category": "Tempat ibadah",
+        "description": "Fasilitas tempat ibadah bagi pengunjung."
+    },
+    {
+        "id": "toilet",
+        "name": "Toilet",
+        "category": "Fasilitas umum",
+        "description": "Fasilitas sanitasi untuk mendukung kebutuhan pengunjung."
+    },
+    {
+        "id": "parkir",
+        "name": "Area Parkir",
+        "category": "Area kendaraan",
+        "description": "Area untuk memarkir kendaraan pengunjung."
+    }
+]
