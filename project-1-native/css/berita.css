@@ -7,7 +7,7 @@
     overflow: hidden;
     padding: 48px 0 85px;
     color: white;
-    background: linear-gradient(115deg, #173d35, #285c4e);
+    background: linear-gradient(115deg, #0d3f46, #1b5f69);
 }
 
 .news-breadcrumb {
@@ -15,7 +15,7 @@
     z-index: 2;
     display: flex;
     gap: 10px;
-    color: #c8d7cf;
+    color: #c4d8db;
     font-size: 12px;
 }
 
@@ -35,7 +35,7 @@
 }
 
 .news-eyebrow {
-    color: #d6b78b;
+    color: #f25a5a;
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 2px;
@@ -51,12 +51,12 @@
 
 .news-hero-content h1 span {
     display: block;
-    color: #d8b487;
+    color: #f25a5a;
 }
 
 .news-hero-content p {
     max-width: 530px;
-    color: #d0ddd5;
+    color: #cddee0;
     font-size: 14px;
     line-height: 1.9;
 }
@@ -71,7 +71,7 @@
 
 .news-decoration span {
     position: absolute;
-    border: 1px solid rgba(255,255,255,.13);
+    border: 1px solid rgba(255, 255, 255,.13);
     border-radius: 50%;
 }
 
@@ -141,7 +141,7 @@
 
 .news-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 14px 30px rgba(23,61,53,.07);
+    box-shadow: 0 14px 30px rgba(13, 63, 70,.07);
 }
 
 .news-card-visual {
@@ -150,14 +150,14 @@
     place-items: center;
     min-height: 155px;
     overflow: hidden;
-    background: linear-gradient(145deg, #d7e3d8, #6f9a86);
+    background: linear-gradient(145deg, #d4e4e6, #649ca5);
 }
 
 .news-card-visual::before,
 .news-card-visual::after {
     content: "";
     position: absolute;
-    border: 1px solid rgba(255,255,255,.3);
+    border: 1px solid rgba(255, 255, 255,.3);
     border-radius: 50%;
 }
 
@@ -176,7 +176,7 @@
 .news-card-symbol {
     position: relative;
     z-index: 1;
-    color: rgba(255,255,255,.85);
+    color: rgba(255, 255, 255,.85);
     font-family: var(--font-heading);
     font-size: 68px;
     font-weight: 800;
@@ -199,14 +199,14 @@
     display: inline-block;
     padding: 6px 9px;
     border-radius: 20px;
-    color: #52675a;
-    background: #edf1e9;
+    color: #4d686c;
+    background: #e9f0f1;
     font-size: 8px;
     font-weight: 800;
 }
 
 .news-date {
-    color: #929a91;
+    color: #8f9a9c;
     font-size: 9px;
 }
 
@@ -300,11 +300,11 @@
     padding: 40px 45px;
     border-radius: 14px;
     color: white;
-    background: linear-gradient(110deg, #173d35, #285c4e);
+    background: linear-gradient(110deg, #0d3f46, #1b5f69);
 }
 
 .news-cta .section-label {
-    color: #d6b78b;
+    color: #f25a5a;
 }
 
 .news-cta h2 {
@@ -315,7 +315,7 @@
 }
 
 .news-cta p {
-    color: #cad8d0;
+    color: #c6d9dc;
     font-size: 11px;
     line-height: 1.8;
 }

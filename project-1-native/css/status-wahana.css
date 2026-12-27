@@ -7,7 +7,7 @@
     overflow: hidden;
     padding: 48px 0 85px;
     color: white;
-    background: linear-gradient(115deg, #173d35, #285c4e);
+    background: linear-gradient(115deg, #0d3f46, #1b5f69);
 }
 
 .status-breadcrumb {
@@ -15,7 +15,7 @@
     z-index: 2;
     display: flex;
     gap: 10px;
-    color: #c8d7cf;
+    color: #c4d8db;
     font-size: 12px;
 }
 
@@ -35,7 +35,7 @@
 }
 
 .status-eyebrow {
-    color: #d6b78b;
+    color: #f25a5a;
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 2px;
@@ -51,12 +51,12 @@
 
 .status-hero-content h1 span {
     display: block;
-    color: #d8b487;
+    color: #f25a5a;
 }
 
 .status-hero-content p {
     max-width: 530px;
-    color: #d0ddd5;
+    color: #cddee0;
     font-size: 14px;
     line-height: 1.9;
 }
@@ -71,7 +71,7 @@
 
 .status-hero-decoration span {
     position: absolute;
-    border: 1px solid rgba(255,255,255,.13);
+    border: 1px solid rgba(255, 255, 255,.13);
     border-radius: 50%;
 }
 
@@ -152,7 +152,7 @@
     height: 34px;
     border-radius: 50%;
     color: var(--color-primary);
-    background: #edf1e9;
+    background: #e9f0f1;
     font-family: var(--font-heading);
     font-weight: 800;
 }
@@ -283,7 +283,7 @@
 
 .status-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 28px rgba(23,61,53,.06);
+    box-shadow: 0 12px 28px rgba(13, 63, 70,.06);
 }
 
 .status-card-top {
@@ -312,8 +312,8 @@
 }
 
 .status-beroperasi {
-    color: #28734c;
-    background: #e4f3e9;
+    color: #157786;
+    background: #e4f1f3;
 }
 
 .status-tidak-beroperasi {
@@ -323,7 +323,7 @@
 
 .status-perlu-konfirmasi {
     color: #876525;
-    background: #f8f0dd;
+    background: #e1f4f4;
 }
 
 .status-card h3 {
@@ -344,13 +344,13 @@
     margin-top: 17px;
     padding: 12px;
     border-radius: 8px;
-    background: #f7f5ef;
+    background: #eff7f7;
 }
 
 .status-card-note small {
     display: block;
     margin-bottom: 5px;
-    color: #92754c;
+    color: #f25a5a;
     font-size: 9px;
     font-weight: 800;
 }
@@ -364,7 +364,7 @@
 .status-updated {
     display: block;
     margin-top: 14px;
-    color: #929a91;
+    color: #8f9a9c;
     font-size: 9px;
 }
 

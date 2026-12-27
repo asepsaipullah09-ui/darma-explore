@@ -75,7 +75,7 @@
     flex: 0 0 34px;
     height: 34px;
     border-radius: 50%;
-    background: #edf1e9;
+    background: #e9f0f1;
     color: var(--color-primary);
     font-weight: 800;
 }
@@ -152,7 +152,7 @@
     border-radius: 8px;
     outline: none;
     color: var(--color-text);
-    background: #fcfcfa;
+    background: #fafcfc;
     font-family: var(--font-body);
     font-size: 12px;
 }
@@ -170,7 +170,7 @@
 .staff-form-group select:focus,
 .staff-form-group textarea:focus {
     border-color: var(--color-primary-light);
-    box-shadow: 0 0 0 3px rgba(40,92,78,.09);
+    box-shadow: 0 0 0 3px rgba(27, 95, 105,.09);
 }
 
 .staff-form-group > small {
@@ -189,7 +189,7 @@
 }
 
 .staff-form-message.success {
-    color: #28734c;
+    color: #157786;
 }
 
 .staff-form-message.error {
@@ -287,8 +287,8 @@
 }
 
 .staff-pill-open {
-    color: #28734c;
-    background: #e4f3e9;
+    color: #157786;
+    background: #e4f1f3;
 }
 
 .staff-pill-closed {
@@ -298,7 +298,7 @@
 
 .staff-pill-unknown {
     color: #876525;
-    background: #f8f0dd;
+    background: #e1f4f4;
 }
 
 .staff-activity-note {
@@ -312,7 +312,7 @@
 .staff-activity-meta {
     display: block;
     margin-top: 9px;
-    color: #8c978e;
+    color: #89989a;
     font-size: 9px;
 }
 
@@ -330,7 +330,7 @@
 
 .staff-edit-button:hover {
     border-color: var(--color-primary);
-    background: #f7f8f3;
+    background: #f3f8f8;
 }
 
 .staff-empty {
@@ -353,7 +353,7 @@
     margin-top: 25px;
     padding: 23px;
     border-radius: 11px;
-    background: #edf1e9;
+    background: #e9f0f1;
 }
 
 .staff-guide strong {

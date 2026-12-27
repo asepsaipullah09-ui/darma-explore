@@ -105,7 +105,7 @@
     margin-bottom: 22px;
     padding: 13px;
     border-radius: 9px;
-    background: #f4f5ef;
+    background: #eff5f5;
 }
 
 .identity-avatar {
@@ -163,7 +163,7 @@
     border-radius: 8px;
     outline: none;
     color: var(--color-text);
-    background: #fcfcfa;
+    background: #fafcfc;
     font-family: var(--font-body);
     font-size: 12px;
     transition: border-color .2s ease, box-shadow .2s ease;
@@ -184,12 +184,12 @@
 .visitor-form-group select:focus,
 .visitor-form-group textarea:focus {
     border-color: var(--color-primary-light);
-    box-shadow: 0 0 0 3px rgba(40,92,78,.09);
+    box-shadow: 0 0 0 3px rgba(27, 95, 105,.09);
 }
 
 .visitor-form-group input::placeholder,
 .visitor-form-group textarea::placeholder {
-    color: #a5ada6;
+    color: #a3adaf;
 }
 
 .visitor-form-group > small,
@@ -220,7 +220,7 @@
 }
 
 .visitor-form-message.success {
-    color: #28734c;
+    color: #157786;
 }
 
 .visitor-form-message.error {
@@ -256,7 +256,7 @@
 
 .visitor-form-disclaimer {
     margin-top: 17px;
-    color: #929a91;
+    color: #8f9a9c;
     font-size: 9px;
     line-height: 1.8;
 }
@@ -286,7 +286,7 @@
     flex: 0 0 31px;
     height: 31px;
     border-radius: 8px;
-    background: #edf1e9;
+    background: #e9f0f1;
     color: var(--color-primary);
     font-family: var(--font-heading);
     font-size: 9px;
@@ -307,11 +307,11 @@
 }
 
 .visitor-help-card {
-    background: #173d35;
+    background: #0d3f46;
 }
 
 .visitor-help-card .section-label {
-    color: #d6b78b;
+    color: #f25a5a;
 }
 
 .visitor-help-card h3 {
@@ -323,7 +323,7 @@
 
 .visitor-help-card p {
     margin-bottom: 16px;
-    color: #cad8d0;
+    color: #c6d9dc;
     font-size: 11px;
     line-height: 1.8;
 }
@@ -451,7 +451,7 @@
 
 .visitor-status-menunggu {
     color: #876525;
-    background: #f8f0dd;
+    background: #e1f4f4;
 }
 
 .visitor-status-diproses {
@@ -460,13 +460,13 @@
 }
 
 .visitor-status-dijawab {
-    color: #28734c;
-    background: #e4f3e9;
+    color: #157786;
+    background: #e4f1f3;
 }
 
 .visitor-status-selesai {
-    color: #52675a;
-    background: #e9eee9;
+    color: #4d686c;
+    background: #e9edee;
 }
 
 .visitor-request-message {
@@ -485,7 +485,7 @@
     margin-top: 15px;
     padding-top: 13px;
     border-top: 1px solid var(--color-border);
-    color: #8b958c;
+    color: #889698;
     font-size: 9px;
 }
 
@@ -494,7 +494,7 @@
     padding: 14px;
     border-left: 3px solid var(--color-primary-light);
     border-radius: 0 7px 7px 0;
-    background: #f1f4ef;
+    background: #eff3f4;
 }
 
 .visitor-response strong {

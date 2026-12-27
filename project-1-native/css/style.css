@@ -10,14 +10,14 @@
 }
 
 :root {
-    --color-primary: #173d35;
-    --color-primary-light: #285c4e;
-    --color-accent: #c69b68;
-    --color-background: #f7f5ef;
+    --color-primary: #0d3f46;
+    --color-primary-light: #1b5f69;
+    --color-accent: #f25a5a;
+    --color-background: #eff7f7;
     --color-white: #ffffff;
-    --color-text: #23332e;
-    --color-muted: #77817b;
-    --color-border: #e6e7df;
+    --color-text: #1f3437;
+    --color-muted: #748284;
+    --color-border: #dfe7e7;
 
     --font-heading: "Plus Jakarta Sans", sans-serif;
     --font-body: "DM Sans", sans-serif;
@@ -54,7 +54,7 @@ button {
 ===================================== */
 
 .site-header {
-    background-color: rgba(247, 245, 239, 0.95);
+    background-color: rgba(239, 247, 247, 0.95);
     border-bottom: 1px solid var(--color-border);
     position: sticky;
     top: 0;
@@ -105,7 +105,7 @@ button {
 .nav-links a {
     font-size: 13px;
     font-weight: 600;
-    color: #64716a;
+    color: #617274;
     transition: color 0.2s ease;
 }
 
@@ -240,7 +240,7 @@ button {
 }
 
 .btn-outline {
-    border: 1px solid #d5d9d1;
+    border: 1px solid #cfd9db;
     color: var(--color-primary);
     background-color: transparent;
 }
@@ -283,12 +283,12 @@ button {
         ),
         linear-gradient(
             180deg,
-            #d9e0d0 0%,
-            #aabda8 43%,
-            #527e72 44%,
-            #214d46 100%
+            #cce1e4 0%,
+            #a3bec2 43%,
+            #478089 44%,
+            #164f58 100%
         );
-    box-shadow: 0 25px 60px rgba(23, 61, 53, 0.13);
+    box-shadow: 0 25px 60px rgba(13, 63, 70, 0.13);
 }
 
 .visual-sun {
@@ -297,10 +297,10 @@ button {
     height: 90px;
     top: 65px;
     right: 80px;
-    background-color: #e8cb94;
+    background-color: #f25a5a;
     border-radius: 50%;
     opacity: 0.9;
-    box-shadow: 0 0 65px rgba(232, 203, 148, 0.4);
+    box-shadow: 0 0 65px rgba(242, 90, 90, 0.4);
 }
 
 .visual-mountain {
@@ -309,7 +309,7 @@ button {
     height: 0;
     border-left: 210px solid transparent;
     border-right: 210px solid transparent;
-    border-bottom: 210px solid #708d7c;
+    border-bottom: 210px solid #698e94;
     bottom: 195px;
 }
 
@@ -320,7 +320,7 @@ button {
 
 .mountain-front {
     right: -100px;
-    border-bottom-color: #496f60;
+    border-bottom-color: #3f7179;
     transform: scale(1.15);
 }
 
@@ -330,7 +330,7 @@ button {
     width: 100%;
     left: 0;
     bottom: 0;
-    background: linear-gradient(180deg, #42746c, #173d35);
+    background: linear-gradient(180deg, #367680, #0d3f46);
     overflow: hidden;
 }
 
@@ -373,7 +373,7 @@ button {
     font-size: 9px;
     letter-spacing: 2px;
     margin-bottom: 5px;
-    color: #d5dcd2;
+    color: #d0dcde;
 }
 
 .visual-caption strong {
@@ -383,7 +383,7 @@ button {
 
 .visual-caption > span:last-child {
     font-size: 11px;
-    color: #d5dcd2;
+    color: #d0dcde;
 }
 
 .floating-card {
@@ -405,7 +405,7 @@ button {
     display: grid;
     place-items: center;
     border-radius: 8px;
-    background-color: #f0e8d8;
+    background-color: #d8f0f0;
     color: var(--color-accent);
 }
 
@@ -508,8 +508,8 @@ button {
 
 .info-card:hover {
     transform: translateY(-6px);
-    border-color: #bdcbbf;
-    box-shadow: 0 15px 35px rgba(23, 61, 53, 0.07);
+    border-color: #baccce;
+    box-shadow: 0 15px 35px rgba(13, 63, 70, 0.07);
 }
 
 .info-icon {
@@ -518,7 +518,7 @@ button {
     display: grid;
     place-items: center;
     border-radius: 9px;
-    background-color: #edf1e9;
+    background-color: #e9f0f1;
     color: var(--color-primary);
     font-family: var(--font-heading);
     font-size: 12px;
@@ -567,8 +567,8 @@ button {
     padding: 55px 65px;
     background: linear-gradient(
         115deg,
-        #173d35,
-        #285c4e
+        #0d3f46,
+        #1b5f69
     );
 }
 
@@ -579,7 +579,7 @@ button {
 }
 
 .visit-content .section-label {
-    color: #d5b88d;
+    color: #f25a5a;
 }
 
 .visit-content h2 {
@@ -593,7 +593,7 @@ button {
 
 .visit-content p {
     max-width: 500px;
-    color: #cad8d0;
+    color: #c6d9dc;
     font-size: 13px;
     line-height: 1.8;
     margin-bottom: 23px;
@@ -605,7 +605,7 @@ button {
 }
 
 .btn-light:hover {
-    background-color: #f1eadc;
+    background-color: #dcf1f1;
     transform: translateY(-2px);
 }
 
@@ -652,7 +652,7 @@ button {
 
 .site-footer {
     padding: 45px 0 25px;
-    background-color: #112f29;
+    background-color: #0a3036;
     color: var(--color-white);
 }
 
@@ -661,13 +661,13 @@ button {
 }
 
 .footer-brand .brand-mark {
-    background-color: #285c4e;
+    background-color: #1b5f69;
 }
 
 .footer-content > div:first-child p {
     max-width: 330px;
     margin-top: 15px;
-    color: #aabdb4;
+    color: #a5bec2;
     font-size: 12px;
     line-height: 1.8;
 }
@@ -679,7 +679,7 @@ button {
     border-top: 1px solid rgba(255, 255, 255, 0.12);
     margin-top: 35px;
     padding-top: 20px;
-    color: #aabdb4;
+    color: #a5bec2;
     font-size: 11px;
 }
 

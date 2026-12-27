@@ -75,7 +75,7 @@
     flex: 0 0 33px;
     height: 33px;
     border-radius: 50%;
-    background: #edf1e9;
+    background: #e9f0f1;
     color: var(--color-primary);
     font-family: var(--font-heading);
     font-weight: 800;
@@ -225,7 +225,7 @@
     border-radius: 8px;
     outline: none;
     color: var(--color-text);
-    background: #fcfcfa;
+    background: #fafcfc;
     font-family: var(--font-body);
     font-size: 11px;
 }
@@ -245,7 +245,7 @@
 .admin-form-group select:focus,
 .admin-form-group textarea:focus {
     border-color: var(--color-primary-light);
-    box-shadow: 0 0 0 3px rgba(40,92,78,.09);
+    box-shadow: 0 0 0 3px rgba(27, 95, 105,.09);
 }
 
 .admin-form-group [hidden] {
@@ -306,7 +306,7 @@
 }
 
 .admin-form-message.success {
-    color: #28734c;
+    color: #157786;
 }
 
 .admin-form-message.error {
@@ -356,7 +356,7 @@
     margin-top: 11px;
     padding: 10px 12px;
     border-radius: 7px;
-    background: #f4f5ef;
+    background: #eff5f5;
 }
 
 .admin-record-price strong {
@@ -376,7 +376,7 @@
 .admin-record-meta {
     display: block;
     margin-top: 10px;
-    color: #909a91;
+    color: #8d9a9c;
     font-size: 8px;
 }
 
@@ -487,7 +487,7 @@
     flex-wrap: wrap;
     gap: 13px;
     margin-top: 10px;
-    color: #909a91;
+    color: #8d9a9c;
     font-size: 9px;
 }
 
@@ -502,7 +502,7 @@
 
 .admin-request-status.menunggu {
     color: #876525;
-    background: #f8f0dd;
+    background: #e1f4f4;
 }
 
 .admin-request-status.diproses {
@@ -511,20 +511,20 @@
 }
 
 .admin-request-status.dijawab {
-    color: #28734c;
-    background: #e4f3e9;
+    color: #157786;
+    background: #e4f1f3;
 }
 
 .admin-request-status.selesai {
-    color: #52675a;
-    background: #e9eee9;
+    color: #4d686c;
+    background: #e9edee;
 }
 
 .admin-request-response {
     margin-top: 12px;
     padding: 11px;
     border-radius: 7px;
-    background: #f4f5ef;
+    background: #eff5f5;
 }
 
 .admin-request-response strong {

@@ -7,7 +7,7 @@
     overflow: hidden;
     padding: 48px 0 85px;
     color: white;
-    background: linear-gradient(115deg, #173d35, #285c4e);
+    background: linear-gradient(115deg, #0d3f46, #1b5f69);
 }
 
 .attraction-breadcrumb {
@@ -15,7 +15,7 @@
     z-index: 2;
     display: flex;
     gap: 10px;
-    color: #c8d7cf;
+    color: #c4d8db;
     font-size: 12px;
 }
 
@@ -35,7 +35,7 @@
 }
 
 .attraction-eyebrow {
-    color: #d6b78b;
+    color: #f25a5a;
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 2px;
@@ -51,13 +51,13 @@
 
 .attraction-hero-content h1 span {
     display: block;
-    color: #d8b487;
+    color: #f25a5a;
 }
 
 .attraction-hero-content p {
     max-width: 530px;
     margin-bottom: 27px;
-    color: #d0ddd5;
+    color: #cddee0;
     font-size: 14px;
     line-height: 1.9;
 }
@@ -72,7 +72,7 @@
 
 .attraction-decoration span {
     position: absolute;
-    border: 1px solid rgba(255,255,255,.13);
+    border: 1px solid rgba(255, 255, 255,.13);
     border-radius: 50%;
 }
 
@@ -134,7 +134,7 @@
 
 .ticket-card-featured {
     border-color: var(--color-primary);
-    background: #edf1e9;
+    background: #e9f0f1;
 }
 
 .ticket-type {
@@ -203,7 +203,7 @@
 
 .attraction-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 14px 32px rgba(23,61,53,.08);
+    box-shadow: 0 14px 32px rgba(13, 63, 70,.08);
 }
 
 .attraction-visual {
@@ -216,23 +216,23 @@
 }
 
 .visual-water {
-    background: linear-gradient(145deg, #9abdb2, #376c63);
+    background: linear-gradient(145deg, #91bfc6, #2a6f79);
 }
 
 .visual-land {
-    background: linear-gradient(145deg, #d7d0b5, #80917c);
+    background: linear-gradient(145deg, #d7d0b5, #779296);
 }
 
 .visual-lake {
-    background: linear-gradient(145deg, #b7ccc0, #426f69);
+    background: linear-gradient(145deg, #b2cdd1, #37717a);
 }
 
 .visual-bike {
-    background: linear-gradient(145deg, #c9d3b7, #7c9b85);
+    background: linear-gradient(145deg, #b0d4da, #749da3);
 }
 
 .visual-kids {
-    background: linear-gradient(145deg, #e0d2ac, #9caa83);
+    background: linear-gradient(145deg, #e0d2ac, #79acb4);
 }
 
 .attraction-visual::before,
@@ -241,7 +241,7 @@
     position: absolute;
     width: 230px;
     height: 230px;
-    border: 1px solid rgba(255,255,255,.25);
+    border: 1px solid rgba(255, 255, 255,.25);
     border-radius: 50%;
 }
 
@@ -260,7 +260,7 @@
     z-index: 2;
     padding: 7px 10px;
     border-radius: 30px;
-    background: rgba(255,255,255,.85);
+    background: rgba(255, 255, 255,.85);
     color: var(--color-primary);
     font-size: 9px;
     font-weight: 800;
@@ -270,7 +270,7 @@
 .visual-symbol {
     position: relative;
     z-index: 2;
-    color: rgba(255,255,255,.85);
+    color: rgba(255, 255, 255,.85);
     font-family: var(--font-heading);
     font-size: 85px;
     font-weight: 800;
@@ -281,7 +281,7 @@
     position: absolute;
     right: 16px;
     bottom: 10px;
-    color: rgba(255,255,255,.55);
+    color: rgba(255, 255, 255,.55);
     font-family: var(--font-heading);
     font-size: 33px;
     font-weight: 800;
@@ -399,7 +399,7 @@
     flex: 0 0 36px;
     height: 36px;
     border-radius: 50%;
-    background: #edf1e9;
+    background: #e9f0f1;
     color: var(--color-primary);
     font-family: var(--font-heading);
     font-weight: 800;
@@ -434,11 +434,11 @@
     padding: 40px 45px;
     border-radius: 14px;
     color: white;
-    background: linear-gradient(110deg, #173d35, #285c4e);
+    background: linear-gradient(110deg, #0d3f46, #1b5f69);
 }
 
 .attraction-cta .section-label {
-    color: #d6b78b;
+    color: #f25a5a;
 }
 
 .attraction-cta h2 {
@@ -449,7 +449,7 @@
 }
 
 .attraction-cta p {
-    color: #d0ddd5;
+    color: #cddee0;
     font-size: 12px;
     line-height: 1.8;
 }

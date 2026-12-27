@@ -112,7 +112,7 @@
 
 .staff-request-item.selected {
     border-color: var(--color-primary-light);
-    box-shadow: 0 0 0 2px rgba(40,92,78,.08);
+    box-shadow: 0 0 0 2px rgba(27, 95, 105,.08);
 }
 
 .staff-request-item-top {
@@ -148,7 +148,7 @@
 .staff-request-item-date {
     display: block;
     margin-top: 10px;
-    color: #8c978e;
+    color: #89989a;
     font-size: 9px;
 }
 
@@ -183,7 +183,7 @@
 
 .request-status-waiting {
     color: #876525;
-    background: #f8f0dd;
+    background: #e1f4f4;
 }
 
 .request-status-processing {
@@ -192,13 +192,13 @@
 }
 
 .request-status-answered {
-    color: #28734c;
-    background: #e4f3e9;
+    color: #157786;
+    background: #e4f1f3;
 }
 
 .request-status-done {
-    color: #52675a;
-    background: #e9eee9;
+    color: #4d686c;
+    background: #e9edee;
 }
 
 
@@ -239,12 +239,12 @@
 .staff-request-detail-card {
     padding: 16px;
     border-radius: 9px;
-    background: #f7f5ef;
+    background: #eff7f7;
 }
 
 .staff-detail-row {
     padding: 10px 0;
-    border-bottom: 1px solid #e8e6dc;
+    border-bottom: 1px solid #dce8e8;
 }
 
 .staff-detail-row:last-child {
@@ -254,7 +254,7 @@
 .staff-detail-row small {
     display: block;
     margin-bottom: 5px;
-    color: #92754c;
+    color: #f25a5a;
     font-size: 8px;
     font-weight: 800;
     letter-spacing: .8px;
@@ -281,7 +281,7 @@
 .staff-form-group textarea:disabled {
     opacity: .65;
     cursor: not-allowed;
-    background: #f1f1ed;
+    background: #edf1f1;
 }
 
 .staff-save-button:disabled {

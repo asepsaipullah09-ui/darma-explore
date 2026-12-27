@@ -1,0 +1,25 @@
+/* Tema teal-coral DarmaExplore */
+:root{--color-primary:#12475a;--color-primary-light:#238a8f;--color-accent:#f25c5c;--color-background:#f4fbfb;--color-muted:#5d7178;--color-text:#102c36;--color-border:#dcebec}
+.brand-mark,.nav-links .nav-login{border-radius:999px}
+.nav-links a.active:not(.nav-login){color:var(--color-accent)}
+.btn{border-radius:999px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px #12475a33}
+.btn-primary{background:#d94444;color:#fff}
+main [class*="-card"]{border-radius:16px;transition:transform .25s,box-shadow .25s}
+main a[class*="-card"]:hover{transform:translateY(-5px);box-shadow:0 18px 36px #12475a22}
+.hm-hero{min-height:560px;display:flex;align-items:center;color:#fff;border-radius:0 0 34px 34px;background:linear-gradient(90deg,#0c3146f2,#14707a99 55%,#0000),url("https://pd.w.org/2023/03/828641409976f1497.34377321-1536x864.jpg") center/cover}
+.hm-hero h1{font:800 clamp(38px,6vw,64px)/1.1 var(--font-heading);max-width:11em}
+.hm-hero p{max-width:30em;margin:18px 0 28px}
+.hm-hero .btn-outline{color:#fff;border-color:#fff}
+.hm-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hm-bar{margin-top:-46px;position:relative;background:#fff;border-radius:18px;box-shadow:0 18px 40px #12475a26;padding:22px;display:grid;grid-template-columns:1fr 1fr auto;gap:20px;align-items:center}
+.hm-bar select{width:100%;padding:12px;border:1px solid var(--color-border);border-radius:10px;font:inherit}
+.hm-bar output strong{display:block;font:800 26px var(--font-heading);color:#17747a}
+.hm-info{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:56px auto}
+.hm-info div{padding:24px;border-radius:16px;background:#d9f0ef}
+.hm-info strong{display:block;font:800 24px var(--font-heading)}
+.hm-credit{font-size:12px;color:var(--color-muted);margin-top:10px}
+.site-footer{background:#0c3146;color:#fff}.site-footer .brand{color:#fff}
+.js-reveal{opacity:0;translate:0 18px}.js-reveal{transition:opacity .6s,translate .6s}.js-reveal.in{opacity:1;translate:0}
+@media(max-width:760px){.hm-bar,.hm-info{grid-template-columns:1fr}.hm-hero{min-height:480px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.js-reveal{opacity:1;translate:0}}

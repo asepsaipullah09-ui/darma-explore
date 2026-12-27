@@ -7,7 +7,7 @@
     overflow: hidden;
     padding: 48px 0 85px;
     color: white;
-    background: linear-gradient(115deg, #173d35, #285c4e);
+    background: linear-gradient(115deg, #0d3f46, #1b5f69);
 }
 
 .facility-breadcrumb {
@@ -15,7 +15,7 @@
     z-index: 2;
     display: flex;
     gap: 10px;
-    color: #c8d7cf;
+    color: #c4d8db;
     font-size: 12px;
 }
 
@@ -35,7 +35,7 @@
 }
 
 .facility-eyebrow {
-    color: #d6b78b;
+    color: #f25a5a;
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 2px;
@@ -51,13 +51,13 @@
 
 .facility-hero-content h1 span {
     display: block;
-    color: #d8b487;
+    color: #f25a5a;
 }
 
 .facility-hero-content p {
     max-width: 530px;
     margin-bottom: 27px;
-    color: #d0ddd5;
+    color: #cddee0;
     font-size: 14px;
     line-height: 1.9;
 }
@@ -72,7 +72,7 @@
 
 .facility-hero-decoration span {
     position: absolute;
-    border: 1px solid rgba(255,255,255,.13);
+    border: 1px solid rgba(255, 255, 255,.13);
     border-radius: 50%;
 }
 
@@ -174,7 +174,7 @@
 
 .facility-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 14px 32px rgba(23,61,53,.07);
+    box-shadow: 0 14px 32px rgba(13, 63, 70,.07);
 }
 
 .facility-card-top {
@@ -190,13 +190,13 @@
     width: 43px;
     height: 43px;
     border-radius: 10px;
-    background: #edf1e9;
+    background: #e9f0f1;
     color: var(--color-primary);
     font-size: 23px;
 }
 
 .facility-number {
-    color: #d4dcd2;
+    color: #d0dcde;
     font-family: var(--font-heading);
     font-size: 19px;
     font-weight: 800;
@@ -221,8 +221,8 @@
     display: inline-block;
     padding: 6px 10px;
     border-radius: 20px;
-    background: #f2f3ed;
-    color: #64756a;
+    background: #edf3f3;
+    color: #607679;
     font-size: 9px;
     font-weight: 700;
 }
@@ -270,7 +270,7 @@
     width: 44px;
     height: 44px;
     border-radius: 10px;
-    background: #edf1e9;
+    background: #e9f0f1;
     color: var(--color-primary);
     font-size: 22px;
 }
@@ -299,7 +299,7 @@
     margin-top: 25px;
     padding: 20px 22px;
     border-left: 3px solid var(--color-accent);
-    background: #f7f5ef;
+    background: #eff7f7;
 }
 
 .facility-disclaimer strong {
@@ -338,7 +338,7 @@
 }
 
 .facility-reference a:hover {
-    border-color: #b8c9bb;
+    border-color: #b4cacd;
 }
 
 .facility-reference a span {
@@ -362,11 +362,11 @@
     padding: 40px 45px;
     border-radius: 14px;
     color: white;
-    background: linear-gradient(110deg, #173d35, #285c4e);
+    background: linear-gradient(110deg, #0d3f46, #1b5f69);
 }
 
 .facility-cta .section-label {
-    color: #d6b78b;
+    color: #f25a5a;
 }
 
 .facility-cta h2 {
@@ -377,7 +377,7 @@
 }
 
 .facility-cta p {
-    color: #d0ddd5;
+    color: #cddee0;
     font-size: 12px;
     line-height: 1.8;
 }

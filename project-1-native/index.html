@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="css/responsive.css">
     <link rel="stylesheet" href="css/berita.css">
 
+    <link rel="stylesheet" href="css/theme.css">
 </head>
 <body data-news-source="data/berita.json">
 
@@ -56,82 +57,17 @@
 
     <main>
 
-        <!-- HERO SECTION -->
-        <section class="hero-section">
-            <div class="container hero-grid">
-
-                <div class="hero-content">
-
-                    <div class="eyebrow">
-                        <span class="eyebrow-dot"></span>
-                        WISATA ALAM · KUNINGAN, JAWA BARAT
-                    </div>
-
-                    <h1>
-                        Temukan Tenangnya
-                        <span>Alam Waduk Darma.</span>
-                    </h1>
-
-                    <p class="hero-description">
-                        Rencanakan perjalananmu dengan lebih mudah.
-                        Temukan informasi fasilitas, wahana, harga,
-                        dan berbagai hal menarik sebelum berkunjung.
-                    </p>
-
-                    <div class="hero-actions">
-                        <a href="pages/wahana.html" class="btn btn-primary">
-                            Jelajahi Wahana
-                            <span>↗</span>
-                        </a>
-
-                        <a href="pages/kunjungan.html" class="btn btn-outline">
-                            Informasi Kunjungan
-                        </a>
-                    </div>
-
-                    <div class="hero-caption">
-                        <span class="caption-line"></span>
-                        <span>Explore nature, enjoy the moment.</span>
-                    </div>
-
-                </div>
-
-
-                <!-- VISUAL HERO -->
-                <div class="hero-visual">
-
-                    <div class="visual-sun"></div>
-
-                    <div class="visual-mountain mountain-back"></div>
-                    <div class="visual-mountain mountain-front"></div>
-
-                    <div class="visual-lake">
-                        <div class="lake-line line-one"></div>
-                        <div class="lake-line line-two"></div>
-                        <div class="lake-line line-three"></div>
-                    </div>
-
-                    <div class="visual-caption">
-                        <span class="caption-location">DESTINASI WISATA</span>
-                        <strong>Waduk Darma</strong>
-                        <span>Kuningan, Jawa Barat</span>
-                    </div>
-
-                    <div class="floating-card">
-                        <span class="floating-icon">✦</span>
-                        <div>
-                            <strong>Explore More</strong>
-                            <span>Discover the beauty</span>
-                        </div>
-                    </div>
-
-                </div>
-
-            </div>
-        </section>
-
-
-        <!-- INTRODUCTION -->
+        <section class="hm-hero"><div class="container">
+<h1>Temukan tenangnya alam Waduk Darma</h1>
+<p>Lihat fasilitas, wahana, tarif, dan status layanan sebelum berkunjung ke Kuningan.</p>
+<div class="hm-actions"><a href="pages/wahana.html" class="btn btn-primary">Jelajahi wahana</a><a href="pages/kunjungan.html" class="btn btn-outline">Informasi kunjungan</a></div>
+</div></section>
+<div class="container hm-bar"><label>Pilih wahana<select id="cekTarif"><option value="Rp35.000" data-note="Ketentuan satuan perlu dikonfirmasi. Perlu konfirmasi ke pengelola.">Banana Boat &amp; Rolling Boat</option><option value="Rp55.000" data-note="30 menit. Perlu konfirmasi ke pengelola.">ATV</option><option value="Rp25.000" data-note="Ketentuan satuan perlu dikonfirmasi. Perlu konfirmasi ke pengelola.">Perahu Wisata</option><option value="Rp25.000" data-note="20 menit. Perlu konfirmasi ke pengelola.">Sepeda Listrik</option><option value="Perlu konfirmasi" data-note="Tarif belum tersedia pada data awal. Perlu konfirmasi ke pengelola.">Wahana Permainan Anak</option></select></label><output for="cekTarif"><strong id="hargaTarif"></strong><span id="catatanTarif"></span></output><a href="pages/status-wahana.html" class="btn btn-primary">Cek status</a></div>
+<div class="container"><p class="hm-credit">Foto Waduk Darma: Robi Erwin Setiawan, WordPress Photo Directory (CC0).</p></div>
+<section class="container hm-info">
+<div>Tiket hari kerja<strong>Rp17.500</strong></div><div>Tiket akhir pekan<strong>Rp20.000</strong></div><div>Jam buka<strong>08.00–18.00 WIB</strong></div>
+<p class="hm-credit">Sumber: DetikJabar, 26 Desember 2026. Belum dikonfirmasi ke pengelola.</p></section>
+<!-- INTRODUCTION -->
         <section class="intro-section">
             <div class="container intro-grid">
 
@@ -302,5 +238,6 @@
     <script src="js/main.js"></script>
 
     <script src="js/berita-public.js"></script>
+    <script src="js/effects.js"></script>
 </body>
 </html>

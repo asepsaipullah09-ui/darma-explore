@@ -100,7 +100,7 @@
 
 .dashboard-link-card:hover {
     transform: translateY(-4px);
-    border-color: #b8c9bb;
+    border-color: #b4cacd;
 }
 
 .dashboard-link-card span {
@@ -130,7 +130,7 @@
     margin-top: 15px;
     padding: 7px 12px;
     border-radius: 20px;
-    background: #edf1e9;
+    background: #e9f0f1;
     color: var(--color-primary);
     font-size: 10px;
     font-weight: 800;
