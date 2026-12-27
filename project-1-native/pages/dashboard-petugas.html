@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard Petugas — DarmaExplore</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body class="dashboard-page" data-required-role="petugas">
+
+    <header>
+        <div class="container dashboard-header">
+
+            <a href="../index.html" class="brand">
+                <span class="brand-mark">D</span>
+                <span>Darma<span class="brand-highlight">Explore</span></span>
+            </a>
+
+            <button type="button" class="dashboard-logout" data-logout>
+                Keluar ↗
+            </button>
+
+        </div>
+    </header>
+
+
+    <main class="container dashboard-content">
+
+        <section class="dashboard-welcome">
+            <span class="section-label">DASHBOARD PETUGAS</span>
+
+            <h1>
+                Selamat datang,
+                <span id="welcomeName">Petugas</span>.
+            </h1>
+
+            <p>
+                Kelola informasi operasional wahana dan
+                pantau permintaan informasi dari wisatawan.
+            </p>
+
+            <span class="dashboard-role" id="welcomeRole">petugas</span>
+        </section>
+
+
+        <section class="dashboard-notice">
+            <h2>Dashboard Petugas</h2>
+
+            <p>
+                Area ini akan digunakan untuk memperbarui
+                status operasional wahana, menambahkan
+                catatan petugas, dan menangani permintaan
+                wisatawan. Fitur sedang dikembangkan.
+            </p>
+        </section>
+
+
+        <section class="dashboard-links">
+
+            <a href="status-wahana.html" class="dashboard-link-card">
+                <span>◷</span>
+                <strong>Lihat Status Wahana</strong>
+                <small>Periksa status layanan wisata.</small>
+            </a>
+
+            <a href="wahana.html" class="dashboard-link-card">
+                <span>⌁</span>
+                <strong>Daftar Wahana</strong>
+                <small>Lihat daftar aktivitas wisata.</small>
+            </a>
+
+            <a href="kunjungan.html" class="dashboard-link-card">
+                <span>⌖</span>
+                <strong>Informasi Kunjungan</strong>
+                <small>Lihat informasi dan kontak pengelola.</small>
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <script src="../js/auth.js"></script>
+</body>
+</html>

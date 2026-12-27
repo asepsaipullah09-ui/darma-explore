@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard Admin — DarmaExplore</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body class="dashboard-page" data-required-role="admin">
+
+    <header>
+        <div class="container dashboard-header">
+
+            <a href="../index.html" class="brand">
+                <span class="brand-mark">D</span>
+                <span>Darma<span class="brand-highlight">Explore</span></span>
+            </a>
+
+            <button type="button" class="dashboard-logout" data-logout>
+                Keluar ↗
+            </button>
+
+        </div>
+    </header>
+
+
+    <main class="container dashboard-content">
+
+        <section class="dashboard-welcome">
+            <span class="section-label">DASHBOARD ADMIN</span>
+
+            <h1>
+                Selamat datang,
+                <span id="welcomeName">Admin</span>.
+            </h1>
+
+            <p>
+                Kelola informasi wisata, fasilitas,
+                wahana, harga, berita, dan data pengguna.
+            </p>
+
+            <span class="dashboard-role" id="welcomeRole">admin</span>
+        </section>
+
+
+        <section class="dashboard-notice">
+            <h2>Dashboard Admin</h2>
+
+            <p>
+                Area ini akan digunakan untuk mengelola
+                seluruh data website DarmaExplore, termasuk
+                fasilitas, wahana, harga, berita, dan
+                permintaan informasi. Fitur sedang dikembangkan.
+            </p>
+        </section>
+
+
+        <section class="dashboard-links">
+
+            <a href="fasilitas.html" class="dashboard-link-card">
+                <span>⌂</span>
+                <strong>Kelola Fasilitas</strong>
+                <small>Pengelolaan data fasilitas wisata.</small>
+            </a>
+
+            <a href="wahana.html" class="dashboard-link-card">
+                <span>⌁</span>
+                <strong>Kelola Wahana</strong>
+                <small>Pengelolaan informasi aktivitas dan tarif.</small>
+            </a>
+
+            <a href="status-wahana.html" class="dashboard-link-card">
+                <span>◷</span>
+                <strong>Status Wahana</strong>
+                <small>Periksa data status operasional.</small>
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <script src="../js/auth.js"></script>
+</body>
+</html>
