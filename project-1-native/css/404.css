@@ -1,0 +1,235 @@
+/* =====================================
+   DARMAEXPLORE - ERROR 404
+===================================== */
+
+.error-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background:
+        radial-gradient(circle at 85% 10%, rgba(198,155,104,.12), transparent 28%),
+        var(--color-background);
+}
+
+.error-container {
+    width: min(1050px, 90%);
+    margin: auto;
+    padding: 35px 0;
+}
+
+.error-brand {
+    margin-bottom: 55px;
+}
+
+.error-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.error-illustration {
+    position: relative;
+    min-height: 355px;
+    overflow: hidden;
+    border-radius: 22px;
+    background: linear-gradient(150deg, #dfe8d9, #b7cbb7);
+}
+
+.error-sun {
+    position: absolute;
+    top: 45px;
+    right: 68px;
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: #d6b47e;
+    box-shadow: 0 0 55px rgba(214,180,126,.4);
+}
+
+.error-mountain {
+    position: absolute;
+    bottom: 115px;
+    width: 0;
+    height: 0;
+    border-right: 190px solid transparent;
+    border-left: 190px solid transparent;
+}
+
+.error-mountain-back {
+    left: -55px;
+    border-bottom: 195px solid #75917c;
+}
+
+.error-mountain-front {
+    right: -75px;
+    border-bottom: 160px solid #456d5a;
+}
+
+.error-lake {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 125px;
+    overflow: hidden;
+    background: #315f56;
+}
+
+.error-lake span {
+    position: absolute;
+    left: 10%;
+    width: 80%;
+    height: 1px;
+    background: rgba(255,255,255,.3);
+}
+
+.error-lake span:nth-child(1) { top: 32px; }
+.error-lake span:nth-child(2) { top: 58px; left: 25%; }
+.error-lake span:nth-child(3) { top: 88px; left: 5%; }
+
+.error-number {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 50%;
+    color: rgba(255,255,255,.95);
+    font-family: var(--font-heading);
+    font-size: clamp(70px, 11vw, 115px);
+    font-weight: 800;
+    letter-spacing: -7px;
+    text-shadow: 0 5px 25px rgba(23,61,53,.2);
+    transform: translate(-50%, -45%);
+}
+
+.error-copy {
+    max-width: 460px;
+}
+
+.error-label {
+    color: var(--color-accent);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.error-copy h1 {
+    margin: 17px 0;
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+    font-size: clamp(37px, 5vw, 52px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -2px;
+}
+
+.error-copy h1 span {
+    display: block;
+    color: var(--color-accent);
+}
+
+.error-copy > p {
+    max-width: 420px;
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+    margin-top: 28px;
+}
+
+.error-actions .btn {
+    cursor: pointer;
+}
+
+.error-footer-note {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 40px;
+    color: var(--color-muted);
+    font-size: 10px;
+}
+
+.error-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-accent);
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 760px) {
+    .error-container {
+        padding: 25px 0 40px;
+    }
+
+    .error-brand {
+        margin-bottom: 35px;
+    }
+
+    .error-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .error-illustration {
+        min-height: 270px;
+    }
+
+    .error-mountain {
+        bottom: 90px;
+    }
+
+    .error-mountain-back {
+        border-right-width: 160px;
+        border-left-width: 160px;
+        border-bottom-width: 155px;
+    }
+
+    .error-mountain-front {
+        border-right-width: 160px;
+        border-left-width: 160px;
+        border-bottom-width: 130px;
+    }
+
+    .error-lake {
+        height: 100px;
+    }
+
+    .error-copy {
+        max-width: 100%;
+    }
+
+    .error-copy h1 {
+        font-size: 39px;
+    }
+
+    .error-footer-note {
+        margin-top: 30px;
+    }
+}
+
+@media (max-width: 420px) {
+    .error-illustration {
+        min-height: 225px;
+    }
+
+    .error-actions {
+        flex-direction: column;
+    }
+
+    .error-actions .btn {
+        width: 100%;
+    }
+
+    .error-copy h1 {
+        font-size: 35px;
+    }
+}
