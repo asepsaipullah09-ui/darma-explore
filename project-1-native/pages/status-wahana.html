@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Informasi status operasional wahana wisata Waduk Darma.">
+
+    <title>Status Wahana — DarmaExplore</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/status-wahana.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="container header-inner">
+
+            <a href="../index.html" class="brand">
+                <span class="brand-mark">D</span>
+                <span>Darma<span class="brand-highlight">Explore</span></span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle"
+                aria-label="Buka navigasi"
+                aria-expanded="false"
+                aria-controls="navLinks">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="../index.html">Beranda</a>
+                <a href="profil.html">Profil</a>
+                <a href="fasilitas.html">Fasilitas</a>
+                <a href="wahana.html">Wahana</a>
+                <a href="kunjungan.html">Kunjungan</a>
+                <a href="status-wahana.html" class="active" aria-current="page">Status Wahana</a>
+                <a href="login.html" class="nav-login">Masuk</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- HERO -->
+        <section class="status-hero">
+            <div class="container">
+
+                <div class="status-breadcrumb">
+                    <a href="../index.html">Beranda</a>
+                    <span>/</span>
+                    <span>Status Wahana</span>
+                </div>
+
+                <div class="status-hero-content">
+                    <span class="status-eyebrow">INFORMASI OPERASIONAL</span>
+
+                    <h1>
+                        Periksa status
+                        <span>wahana wisata.</span>
+                    </h1>
+
+                    <p>
+                        Lihat informasi status wahana dan catatan
+                        operasional sebelum merencanakan aktivitas
+                        wisata di Waduk Darma.
+                    </p>
+                </div>
+
+                <div class="status-hero-decoration" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- STATUS CONTENT -->
+        <section class="status-main-section">
+            <div class="container">
+
+                <div class="status-heading">
+                    <div>
+                        <span class="section-label">DAFTAR STATUS WAHANA</span>
+                        <h2>Informasi operasional.</h2>
+                        <p>
+                            Gunakan pencarian dan kategori untuk
+                            menemukan wahana yang ingin kamu ketahui.
+                        </p>
+                    </div>
+
+                    <button class="refresh-button" id="refreshButton" type="button">
+                        ↻ Muat ulang
+                    </button>
+                </div>
+
+
+                <!-- NOTICE -->
+                <div class="status-notice">
+                    <span class="notice-icon">i</span>
+
+                    <div>
+                        <strong>Informasi status awal prototipe</strong>
+                        <p>
+                            Status yang ditampilkan merupakan data awal
+                            simulasi dan belum diverifikasi langsung
+                            kepada pengelola. Informasi dapat diperbarui
+                            melalui dashboard Petugas.
+                        </p>
+                    </div>
+                </div>
+
+
+                <!-- SUMMARY -->
+                <div class="status-summary" id="statusSummary">
+
+                    <div class="summary-card">
+                        <span class="summary-number" id="totalCount">0</span>
+                        <span class="summary-label">Total wahana</span>
+                    </div>
+
+                    <div class="summary-card">
+                        <span class="summary-number" id="operatingCount">0</span>
+                        <span class="summary-label">Beroperasi</span>
+                    </div>
+
+                    <div class="summary-card">
+                        <span class="summary-number" id="closedCount">0</span>
+                        <span class="summary-label">Tidak beroperasi</span>
+                    </div>
+
+                    <div class="summary-card">
+                        <span class="summary-number" id="unknownCount">0</span>
+                        <span class="summary-label">Perlu konfirmasi</span>
+                    </div>
+
+                </div>
+
+
+                <!-- SEARCH -->
+                <div class="status-tools">
+
+                    <label class="search-box">
+                        <span>⌕</span>
+
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Cari nama wahana..."
+                            aria-label="Cari nama wahana">
+                    </label>
+
+                    <div class="filter-buttons" aria-label="Filter kategori">
+
+                        <button class="filter-button active"
+                            type="button"
+                            data-filter="semua"
+                            aria-pressed="true">
+                            Semua
+                        </button>
+
+                        <button class="filter-button"
+                            type="button"
+                            data-filter="air"
+                            aria-pressed="false">
+                            Wahana Air
+                        </button>
+
+                        <button class="filter-button"
+                            type="button"
+                            data-filter="darat"
+                            aria-pressed="false">
+                            Wahana Darat
+                        </button>
+
+                        <button class="filter-button"
+                            type="button"
+                            data-filter="keluarga"
+                            aria-pressed="false">
+                            Keluarga
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- STATUS CARDS -->
+                <div class="status-grid" id="statusGrid" aria-live="polite">
+
+                    <p class="loading-message">
+                        Memuat data wahana...
+                    </p>
+
+                </div>
+
+
+                <!-- LAST INFORMATION -->
+                <div class="status-footer-note">
+                    <strong>Perlu informasi lebih lanjut?</strong>
+
+                    <p>
+                        Hubungi pengelola untuk memastikan
+                        ketersediaan dan kondisi operasional
+                        wahana sebelum berkunjung.
+                    </p>
+
+                    <a href="kunjungan.html">
+                        Lihat kontak pengelola ↗
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+
+            <div>
+                <a href="../index.html" class="brand footer-brand">
+                    <span class="brand-mark">D</span>
+                    <span>Darma<span class="brand-highlight">Explore</span></span>
+                </a>
+
+                <p>
+                    Platform informasi wisata Waduk Darma,
+                    Kuningan, Jawa Barat.
+                </p>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© <span id="currentYear"></span> DarmaExplore.</span>
+                <span>Prototipe Proyek Desain Web</span>
+            </div>
+
+        </div>
+    </footer>
+
+
+    <script src="../js/main.js"></script>
+    <script src="../js/status-wahana.js"></script>
+
+</body>
+</html>

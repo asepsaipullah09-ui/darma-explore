@@ -1,0 +1,47 @@
+[
+    {
+        "id": "banana-boat",
+        "name": "Banana Boat & Rolling Boat",
+        "category": "air",
+        "description": "Aktivitas permainan air di kawasan Waduk Darma.",
+        "status": "Perlu konfirmasi",
+        "note": "Status operasional belum dikonfirmasi kepada pengelola.",
+        "updatedAt": "Data awal prototipe"
+    },
+    {
+        "id": "atv",
+        "name": "ATV",
+        "category": "darat",
+        "description": "Aktivitas berkendara menggunakan kendaraan ATV.",
+        "status": "Perlu konfirmasi",
+        "note": "Status operasional belum dikonfirmasi kepada pengelola.",
+        "updatedAt": "Data awal prototipe"
+    },
+    {
+        "id": "perahu-wisata",
+        "name": "Perahu Wisata",
+        "category": "air",
+        "description": "Aktivitas menikmati pemandangan waduk menggunakan perahu.",
+        "status": "Perlu konfirmasi",
+        "note": "Status operasional belum dikonfirmasi kepada pengelola.",
+        "updatedAt": "Data awal prototipe"
+    },
+    {
+        "id": "sepeda-listrik",
+        "name": "Sepeda Listrik",
+        "category": "darat",
+        "description": "Aktivitas berkeliling kawasan wisata menggunakan sepeda listrik.",
+        "status": "Perlu konfirmasi",
+        "note": "Status operasional belum dikonfirmasi kepada pengelola.",
+        "updatedAt": "Data awal prototipe"
+    },
+    {
+        "id": "permainan-anak",
+        "name": "Wahana Permainan Anak",
+        "category": "keluarga",
+        "description": "Pilihan aktivitas permainan untuk anak-anak.",
+        "status": "Perlu konfirmasi",
+        "note": "Status operasional belum dikonfirmasi kepada pengelola.",
+        "updatedAt": "Data awal prototipe"
+    }
+]
