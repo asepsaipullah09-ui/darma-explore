@@ -1,0 +1,215 @@
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 1000px) {
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .hero-grid {
+        gap: 35px;
+    }
+
+    .hero-content h1 {
+        font-size: 48px;
+    }
+
+    .hero-visual {
+        min-height: 400px;
+    }
+
+    .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* =====================================
+   MOBILE NAVIGATION
+===================================== */
+
+@media (max-width: 760px) {
+
+    .header-inner {
+        min-height: 70px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 5% 20px;
+        border-bottom: 1px solid var(--color-border);
+        background-color: var(--color-background);
+        box-shadow: 0 12px 20px rgba(23, 61, 53, 0.07);
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 12px 0;
+        font-size: 13px;
+    }
+
+    .nav-links .nav-login {
+        margin-top: 8px;
+        text-align: center;
+    }
+
+    .hero-section {
+        padding: 55px 0 70px;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(39px, 10vw, 52px);
+    }
+
+    .hero-description {
+        font-size: 13px;
+    }
+
+    .hero-caption {
+        margin-top: 30px;
+    }
+
+    .hero-visual {
+        min-height: 360px;
+    }
+
+    .intro-section {
+        padding: 50px 0;
+    }
+
+    .intro-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .section-heading h2,
+    .section-top h2 {
+        font-size: 27px;
+    }
+
+    .quick-section {
+        padding: 65px 0;
+    }
+
+    .section-top {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .info-grid {
+        gap: 12px;
+    }
+
+    .info-card {
+        min-height: 215px;
+        padding: 20px 16px;
+    }
+
+    .visit-section {
+        padding-bottom: 65px;
+    }
+
+    .visit-card {
+        min-height: 300px;
+        padding: 35px 25px;
+    }
+
+    .visit-content h2 {
+        font-size: 26px;
+    }
+
+    .visit-decoration {
+        opacity: 0.45;
+        right: -180px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 7px;
+    }
+}
+
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 420px) {
+
+    .container {
+        width: 90%;
+    }
+
+    .brand {
+        font-size: 17px;
+    }
+
+    .hero-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+    }
+
+    .hero-visual {
+        min-height: 310px;
+    }
+
+    .visual-caption {
+        left: 22px;
+        bottom: 22px;
+    }
+
+    .visual-caption strong {
+        font-size: 21px;
+    }
+
+    .floating-card {
+        left: 15px;
+        top: 15px;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .info-card {
+        min-height: 185px;
+    }
+
+    .visit-card {
+        padding: 30px 20px;
+    }
+
+    .visit-content h2 {
+        font-size: 23px;
+    }
+}

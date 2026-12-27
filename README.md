@@ -1,0 +1,44 @@
+# DarmaExplore
+
+DarmaExplore adalah prototipe website informasi dan layanan wisata
+untuk objek wisata Waduk Darma, Kabupaten Kuningan, Jawa Barat.
+
+## Tujuan Proyek
+
+Membantu wisatawan memperoleh informasi mengenai fasilitas,
+wahana, harga, akses kunjungan, dan status operasional layanan.
+
+## Pengguna Sistem
+
+1. Wisatawan
+2. Petugas
+3. Admin
+
+## Teknologi
+
+### Project 1
+- HTML
+- CSS
+- JavaScript
+- JSON
+- LocalStorage
+
+### Project 2
+- React
+- Bootstrap
+
+## Batasan
+
+Proyek ini merupakan prototipe akademik dan tidak menggunakan
+database. Login dan pengelolaan layanan hanya berupa simulasi.
+
+## Status Pengembangan
+
+- [x] Menyiapkan struktur folder Project 1
+- [ ] Membangun halaman beranda
+- [ ] Membuat halaman informasi wisata
+- [ ] Membuat login simulasi
+- [ ] Membuat dashboard tiga aktor
+- [ ] Mengimplementasikan penyimpanan lokal
+- [ ] Melakukan pengujian
+- [ ] Mengembangkan Project 2
