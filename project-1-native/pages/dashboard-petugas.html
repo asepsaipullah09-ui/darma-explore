@@ -4,18 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <meta name="description" content="Dashboard petugas DarmaExplore untuk memperbarui status operasional wahana.">
+
     <title>Dashboard Petugas — DarmaExplore</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/petugas.css">
 </head>
 
 <body class="dashboard-page" data-required-role="petugas">
 
+    <!-- HEADER -->
     <header>
         <div class="container dashboard-header">
 
@@ -24,9 +29,15 @@
                 <span>Darma<span class="brand-highlight">Explore</span></span>
             </a>
 
-            <button type="button" class="dashboard-logout" data-logout>
-                Keluar ↗
-            </button>
+            <div class="staff-header-actions">
+                <a href="status-wahana.html" class="public-link">
+                    Lihat Halaman Publik ↗
+                </a>
+
+                <button type="button" class="dashboard-logout" data-logout>
+                    Keluar
+                </button>
+            </div>
 
         </div>
     </header>
@@ -34,8 +45,9 @@
 
     <main class="container dashboard-content">
 
+        <!-- WELCOME -->
         <section class="dashboard-welcome">
-            <span class="section-label">DASHBOARD PETUGAS</span>
+            <span class="section-label">STAFF MANAGEMENT</span>
 
             <h1>
                 Selamat datang,
@@ -43,51 +55,223 @@
             </h1>
 
             <p>
-                Kelola informasi operasional wahana dan
-                pantau permintaan informasi dari wisatawan.
+                Kelola pembaruan informasi operasional
+                wahana wisata Waduk Darma.
             </p>
 
-            <span class="dashboard-role" id="welcomeRole">petugas</span>
+            <span class="dashboard-role" id="welcomeRole">
+                petugas
+            </span>
         </section>
 
 
-        <section class="dashboard-notice">
-            <h2>Dashboard Petugas</h2>
+        <!-- SUMMARY -->
+        <section class="staff-summary" aria-label="Ringkasan status wahana">
 
-            <p>
-                Area ini akan digunakan untuk memperbarui
-                status operasional wahana, menambahkan
-                catatan petugas, dan menangani permintaan
-                wisatawan. Fitur sedang dikembangkan.
-            </p>
+            <article class="staff-summary-card">
+                <span class="staff-summary-label">TOTAL WAHANA</span>
+                <strong id="totalCount">0</strong>
+                <small>Data wahana</small>
+            </article>
+
+            <article class="staff-summary-card">
+                <span class="staff-summary-label">BEROPERASI</span>
+                <strong id="operatingCount">0</strong>
+                <small>Siap digunakan*</small>
+            </article>
+
+            <article class="staff-summary-card">
+                <span class="staff-summary-label">TIDAK BEROPERASI</span>
+                <strong id="closedCount">0</strong>
+                <small>Dalam kondisi tidak beroperasi*</small>
+            </article>
+
+            <article class="staff-summary-card">
+                <span class="staff-summary-label">PERLU KONFIRMASI</span>
+                <strong id="unknownCount">0</strong>
+                <small>Belum dikonfirmasi*</small>
+            </article>
+
+        </section>
+
+
+        <!-- NOTICE -->
+        <section class="staff-notice">
+            <span class="staff-notice-icon">i</span>
+
+            <div>
+                <strong>Panel pengelolaan simulasi</strong>
+                <p>
+                    Pembaruan yang dilakukan di sini tersimpan
+                    pada browser perangkat ini. Pastikan catatan
+                    sesuai kondisi yang benar-benar diperiksa
+                    sebelum mengubah status.
+                </p>
+            </div>
         </section>
 
 
-        <section class="dashboard-links">
+        <!-- WORKSPACE -->
+        <section class="staff-workspace">
 
-            <a href="status-wahana.html" class="dashboard-link-card">
-                <span>◷</span>
-                <strong>Lihat Status Wahana</strong>
-                <small>Periksa status layanan wisata.</small>
-            </a>
+            <!-- FORM -->
+            <div class="staff-panel">
 
-            <a href="wahana.html" class="dashboard-link-card">
-                <span>⌁</span>
-                <strong>Daftar Wahana</strong>
-                <small>Lihat daftar aktivitas wisata.</small>
-            </a>
+                <div class="staff-panel-heading">
+                    <span class="section-label">PEMBARUAN DATA</span>
+                    <h2>Ubah status wahana.</h2>
+                    <p>
+                        Pilih wahana, tentukan status, dan
+                        tambahkan catatan operasional.
+                    </p>
+                </div>
 
-            <a href="kunjungan.html" class="dashboard-link-card">
-                <span>⌖</span>
-                <strong>Informasi Kunjungan</strong>
-                <small>Lihat informasi dan kontak pengelola.</small>
-            </a>
+
+                <form id="statusUpdateForm">
+
+                    <div class="staff-form-group">
+                        <label for="activitySelect">Pilih wahana</label>
+
+                        <select id="activitySelect" name="activity" required>
+                            <option value="">Memuat data...</option>
+                        </select>
+                    </div>
+
+
+                    <div class="staff-form-group">
+                        <label for="statusSelect">Status operasional</label>
+
+                        <select id="statusSelect" name="status" required>
+                            <option value="Beroperasi">Beroperasi</option>
+                            <option value="Tidak beroperasi">Tidak beroperasi</option>
+                            <option value="Perlu konfirmasi">Perlu konfirmasi</option>
+                        </select>
+                    </div>
+
+
+                    <div class="staff-form-group">
+                        <label for="noteInput">Catatan petugas</label>
+
+                        <textarea
+                            id="noteInput"
+                            name="note"
+                            rows="4"
+                            minlength="5"
+                            placeholder="Tuliskan informasi atau alasan perubahan status..."
+                            required></textarea>
+
+                        <small>
+                            Minimal 5 karakter. Gunakan catatan
+                            yang jelas dan sesuai hasil pemeriksaan.
+                        </small>
+                    </div>
+
+
+                    <p
+                        id="formMessage"
+                        class="staff-form-message"
+                        role="status"
+                        aria-live="polite">
+                    </p>
+
+
+                    <button type="submit" class="staff-save-button">
+                        Simpan Pembaruan
+                        <span>→</span>
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- LIST -->
+            <div class="staff-panel">
+
+                <div class="staff-panel-heading staff-list-heading">
+                    <div>
+                        <span class="section-label">DATA OPERASIONAL</span>
+                        <h2>Daftar wahana.</h2>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="refreshButton"
+                        class="staff-refresh-button">
+                        ↻ Muat ulang
+                    </button>
+                </div>
+
+
+                <div
+                    id="activityList"
+                    class="staff-activity-list"
+                    aria-live="polite">
+
+                    <p class="staff-empty">
+                        Memuat daftar wahana...
+                    </p>
+
+                </div>
+
+            </div>
 
         </section>
+
+
+        <!-- GUIDE -->
+        <section class="staff-guide">
+            <div>
+                <strong>Alur pembaruan status</strong>
+                <p>
+                    Pilih wahana → tentukan status →
+                    isi catatan → simpan → periksa hasilnya
+                    pada halaman publik.
+                </p>
+            </div>
+
+            <a href="status-wahana.html" class="staff-public-button">
+                Buka Status Wahana ↗
+            </a>
+        </section>
+
+
+        <p class="staff-footnote">
+            *Ringkasan dihitung dari data simulasi yang tersimpan
+            pada browser. Data ini bukan laporan operasional
+            resmi dari pengelola Waduk Darma.
+        </p>
 
     </main>
 
 
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+
+            <div>
+                <a href="../index.html" class="brand footer-brand">
+                    <span class="brand-mark">D</span>
+                    <span>Darma<span class="brand-highlight">Explore</span></span>
+                </a>
+
+                <p>
+                    Platform informasi wisata Waduk Darma,
+                    Kuningan, Jawa Barat.
+                </p>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© <span id="currentYear"></span> DarmaExplore.</span>
+                <span>Prototipe Proyek Desain Web</span>
+            </div>
+
+        </div>
+    </footer>
+
+
     <script src="../js/auth.js"></script>
+    <script src="../js/petugas.js"></script>
+
 </body>
 </html>
